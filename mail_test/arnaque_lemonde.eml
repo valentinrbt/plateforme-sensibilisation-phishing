@@ -1,0 +1,122 @@
+Received: from 10.197.39.235
+ by atlas205.free.mail.bf1.yahoo.com pod-id NONE with HTTPS; Tue, 22 Apr 2025 01:48:07 +0000
+Return-Path: <010e01965b2e53e2-acd3393b-be24-4da5-8a29-6887c567a560-000000@ap-southeast-1.amazonses.com>
+X-Originating-Ip: [23.251.232.10]
+Received-SPF: pass (domain of ap-southeast-1.amazonses.com designates 23.251.232.10 as permitted sender)
+Authentication-Results: atlas205.free.mail.bf1.yahoo.com;
+ dkim=pass header.i=@monsterx.io header.s=igwmm737w4dwwjauelhkhcgu37vd6v6l arc_overridden_status=NOT_OVERRIDDEN;
+ dkim=pass header.i=@amazonses.com header.s=iowwo7fd7wqffpmrry5t52h55zq2wg7s arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=ap-southeast-1.amazonses.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=NONE) header.from=monsterx.io arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: abdallah.tafraoui@yahoo.com; Tue, 22 Apr 2025 01:48:07 +0000
+X-YMailISG: Vf0VuakWLDuyDIynExljaeWytgCVL77akhnVgEjsXzS.Uy_7
+ qCBq6Nt1d644y8r4hKBrU4_M2RLLmibPcTM2J5CNsjv17H4F4lUAhyQ7fyXh
+ i_10ioDWZH.DwvHUwMhL_AT3B_Bfp_X_gdFUoNJ3MeMwSXO2cYxtEkPXOauA
+ NUrkh5veariPxZo5SSr9ySCBCwpMuBNazcpRB9pCJ08OnDte4zzNYLAgapzM
+ 6h.5aUa62tEeAVM5G2yQwzl1.TOHeiRzi8glZBtgWrpHTiUunXTowiXc_sxg
+ nKRl6D_g9leX.wpvLDs.452ooPnydMw6UQcmXH4WoGQUgLH7k4sTned8HCat
+ Z0OE3Wt8Z85WY6Fvj3Wi2tlSPFdagPKo85HQkbjJtLbZ_zCrTWfTFEASGhWJ
+ BDvEgBnpuvXmjzNnfJ.UXGl.BdJsrw4eWVxzOReSGPs7fkG4FS6_oP5dwwEa
+ em45ldr5dug6XV5XZc1He0zhh1QjAKAB7PzI18eCypcrAlza6zjLk3oRttNF
+ DrEn1Pspd_ueBTVnjtadcX9X.ehlLuloZ6GYyxH2Nh69VaF1maUGORli8RQD
+ WvadFXiQFLFbjUfRJ0qd9jyDWTQlEyBdUzC3V9WQlF.qug5d.y0BEpa3xxBz
+ fn6hp7IunifjC8MvtIH96119NYY8vI6AsTTJBpeebXTGwKokkBCAWLEfcvTQ
+ I9qYI.xsTIRt8RglrdYKAI.i_eUq5TpuOyiI6l6hHZpa7i9k0YW0dH23VLVU
+ vF98xBo4iMeK7Bkbmod7DibCH7TrOpb.BQOYES8BB02ty3OL5Huy6NyoeL0G
+ P6_2c7sNtvmdubJ1OSMVTbVYqqvHX1sqyMeDw5G5hfipzBPeURoS6P7lXLtY
+ rvECmc7GGeTqL2W8.mViTzeLzKUutIEgyqmIY1Tg0Yy0LaIFGQ98_deMfKow
+ aqI.VOeSDZL7DhgdEGEO18C1045ZTmGaCOiaajelKBrNlotItGsT10KDwW2i
+ 3ywWec_Q1vnedRcq08wQiFUJI5wBDkfe5NwRE2moFz6Zft_LvPE1SexAOzv5
+ kqG.gfizXdy5w.GUe6QVM0c7zQccKuyEqfLe7J269DYXSPgkJy6raqmfs56P
+ BZdwSgsIbClHd2eEIvWZzxi7K43WlbAJYNyfjH1WPPIzLjA1bEW6rqjLBbOy
+ GFuJ13hjMahXRtm2YSwG.WsUU.NaM0.vl0hJ9F4GO49SeieR2E0k73E7Zffm
+ 87qAjFJ3ImxOzr8u3FE9jk8pogVpYjj5hNfszm8COGSTZgkNv4t6DpFIS7ki
+ FGIT50PVcQupkF.xbllJqDT.U8ccgzZByhA3mDChZ.JGaGzR74Z9uBjjXhVa
+ R68gDdk7va.Z0wcn.aaMb6kCwPok8k6SYES2_Bj7D60w.u.by7zYyYrYTW4Z
+ jp3al2YD50HOHz8aSZ41P5tmPkXcE5mXa_R9T_0crrdi9OxC0XiQnbj0rVpO
+ 4JOVxAI-
+Received: from 23.251.232.10 (EHLO e232-10.smtp-out.ap-southeast-1.amazonses.com)
+ by 10.197.39.235 with SMTPs
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256);
+ Tue, 22 Apr 2025 01:48:07 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=igwmm737w4dwwjauelhkhcgu37vd6v6l; d=monsterx.io; t=1745286485;
+	h=Content-Type:MIME-Version:From:To:Subject:List-Unsubscribe:Message-ID:Date;
+	bh=SPpOyhc25aIW5tX4m+EZYJiDA1YyiudWC7/vFtEacrE=;
+	b=R3lpiLOgjte65cSvKeJmFMEu5k9OMzontNLlRM7E70Vqc0zyIckO2wzYohDQ4mUH
+	q7fxd7jHPoM9P5tUupGLrz0DwWCn7EDH+vP4lu1z2BRs8KClUpOF2EO7ygGcZk6uym+
+	REIIqP+HQtMrWuX97rS+MGIFGP53eLGrDhcnlFDxBMeueVsgL7TEAj1cbqGKisH0nw4
+	TqGfr54dYv0GT6D2xtPu2N4RhMGVOrSxIsEyG2XW+ULbuqoz5YP7wHe7bM70g0DcTaH
+	tthXkpTntDsgh7gJw4h7dJBoVjQzWAMbkVEvqlKZsvlzxb0yk0zYOgXS4TFYclNytPg
+	iJ57rcCshw==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=iowwo7fd7wqffpmrry5t52h55zq2wg7s; d=amazonses.com; t=1745286485;
+	h=Content-Type:MIME-Version:From:To:Subject:List-Unsubscribe:Message-ID:Date:Feedback-ID;
+	bh=SPpOyhc25aIW5tX4m+EZYJiDA1YyiudWC7/vFtEacrE=;
+	b=BC7uO+pFsN5NkYlcuUASUDCC7o4I3nz348oT6m/sH8vHf54Dd/FPgTWhPHDKZvRg
+	10IGEJOWbqiCrrocJ1HbhrT5FtKmECVV574tBZBP4duwH4WtyTb3qEULUwnjLOa+jvz
+	i9VEg1C7WCZ5l2i3EkI3DrLpXn5NDg9Hua0A7sgs=
+Content-Type: multipart/mixed; boundary="===============0961793651892891826=="
+MIME-Version: 1.0
+From: lemondeinfo <noreply@monsterx.io>
+To: abdallah.tafraoui@yahoo.com
+Subject: =?utf-8?q?TAFRAOUI_Abdallah_-_Derniers_jours_pour_rester_inform=C3=A9_sans_interruption?=
+X-Mailer: Outlook 16.0
+List-Unsubscribe: <https://assurances-cartevital.help/o.php>
+Message-ID: <010e01965b2e53e2-acd3393b-be24-4da5-8a29-6887c567a560-000000@ap-southeast-1.amazonses.com>
+Date: Tue, 22 Apr 2025 01:48:04 +0000
+Feedback-ID: ::1.ap-southeast-1.FqMEUQq+PjpJ7Pg8spmsQN+lgE5TpqaATggxR+LYQVw=:AmazonSES
+X-SES-Outgoing: 2025.04.22-23.251.232.10
+Content-Length: 3511
+
+--===============0961793651892891826==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+
+PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImZyIj4KPGhlYWQ+CiAgPG1ldGEgY2hhcnNldD0i
+VVRGLTgiIC8+CiAgPHRpdGxlPlJlbm91dmVsZXogdm90cmUgYWJvbm5lbWVudDwvdGl0bGU+Cjwv
+aGVhZD4KPGJvZHkgc3R5bGU9Im1hcmdpbjowOyBwYWRkaW5nOjA7IGZvbnQtZmFtaWx5OkFyaWFs
+LCBzYW5zLXNlcmlmOyBiYWNrZ3JvdW5kLWNvbG9yOiNmNWY2ZmE7IGNvbG9yOiMyYzNlNTA7Ij4K
+ICA8dGFibGUgd2lkdGg9IjEwMCUiIGNlbGxwYWRkaW5nPSIwIiBjZWxsc3BhY2luZz0iMCIgc3R5
+bGU9ImJhY2tncm91bmQtY29sb3I6I2Y1ZjZmYTsiPgogICAgPHRyPgogICAgICA8dGQgYWxpZ249
+ImNlbnRlciI+CiAgICAgICAgPHRhYmxlIHdpZHRoPSI2MDAiIGNlbGxwYWRkaW5nPSIwIiBjZWxs
+c3BhY2luZz0iMCIgc3R5bGU9ImJhY2tncm91bmQ6I2ZmZmZmZjsgbWFyZ2luLXRvcDozMHB4OyBi
+b3JkZXItcmFkaXVzOjhweDsgb3ZlcmZsb3c6aGlkZGVuOyBib3gtc2hhZG93OjAgMnB4IDEwcHgg
+cmdiYSgwLDAsMCwwLjA1KTsiPgogICAgICAgICAgPHRyPgogICAgICAgICAgICA8dGQgYWxpZ249
+ImNlbnRlciIgc3R5bGU9InBhZGRpbmc6MzBweCAyMHB4OyI+CiAgICAgICAgICAgICAgPGltZyBz
+cmM9Imh0dHBzOi8vcnZ0ZW4uczMuYW1hem9uYXdzLmNvbS9lbXBudC5wbmciIGFsdD0iTGUgTW9u
+ZGUiIHN0eWxlPSJtYXgtd2lkdGg6MTAwJTsgaGVpZ2h0OmF1dG87Ij4KICAgICAgICAgICAgPC90
+ZD4KICAgICAgICAgIDwvdHI+CiAgICAgICAgICA8dHI+CiAgICAgICAgICAgIDx0ZCBzdHlsZT0i
+cGFkZGluZzowIDMwcHggMjBweCAzMHB4OyI+CiAgICAgICAgICAgICAgPGgxIHN0eWxlPSJmb250
+LXNpemU6MjhweDsgZm9udC13ZWlnaHQ6Ym9sZDsgbWFyZ2luOjAgMCAxMHB4OyI+UHJvbG9uZ2V6
+IGzigJlhdmVudHVyZSBhdmVjIExlIE1vbmRlPC9oMT4KICAgICAgICAgICAgICA8cCBzdHlsZT0i
+Zm9udC1zaXplOjE2cHg7IGxpbmUtaGVpZ2h0OjEuNjsgbWFyZ2luOjAgMCAyMHB4OyI+CiAgICAg
+ICAgICAgICAgICBCb25qb3VyLCA8YnI+PGJyPgogICAgICAgICAgICAgICAgTWVyY2kgZGUgZmFp
+cmUgcGFydGllIGRlIG5vcyBmaWTDqGxlcyBsZWN0ZXVycy4gVm90cmUgYWJvbm5lbWVudCBhcnJp
+dmUgw6Agw6ljaMOpYW5jZSwgZXQgbm91cyBzZXJpb25zIHJhdmlzIGRlIGNvbnRpbnVlciDDoCB2
+b3VzIGFjY29tcGFnbmVyIGNoYXF1ZSBqb3VyLgogICAgICAgICAgICAgIDwvcD4KICAgICAgICAg
+ICAgICA8cCBzdHlsZT0iZm9udC1zaXplOjE2cHg7IGxpbmUtaGVpZ2h0OjEuNjsgbWFyZ2luOjAg
+MCAzMHB4OyI+CiAgICAgICAgICAgICAgICBQb3VyIHJlbm91dmVsZXIgdm90cmUgYWJvbm5lbWVu
+dCBlbiBxdWVscXVlcyBjbGljcywgaWwgdm91cyBzdWZmaXQgZGUgY2xpcXVlciBzdXIgbGUgYm91
+dG9uIGNpLWRlc3NvdXMgOgogICAgICAgICAgICAgIDwvcD4KICAgICAgICAgICAgICA8ZGl2IHN0
+eWxlPSJ0ZXh0LWFsaWduOmNlbnRlcjsgbWFyZ2luLWJvdHRvbTozMHB4OyI+CiAgICAgICAgICAg
+ICAgICA8YSBocmVmPSJodHRwczovL2Fzc3VyYW5jZXMtY2FydGV2aXRhbC5oZWxwL28ucGhwIiBz
+dHlsZT0iYmFja2dyb3VuZC1jb2xvcjojMDA3OGI4OyBjb2xvcjojZmZmZmZmOyB0ZXh0LWRlY29y
+YXRpb246bm9uZTsgcGFkZGluZzoxNHB4IDI4cHg7IGJvcmRlci1yYWRpdXM6NXB4OyBmb250LXNp
+emU6MTZweDsgZm9udC13ZWlnaHQ6Ym9sZDsgZGlzcGxheTppbmxpbmUtYmxvY2s7Ij4KICAgICAg
+ICAgICAgICAgICAgUmVub3V2ZWxlciBtb24gYWJvbm5lbWVudAogICAgICAgICAgICAgICAgPC9h
+PgogICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgIDxwIHN0eWxlPSJmb250LXNpemU6
+MTRweDsgY29sb3I6IzdmOGM4ZDsgdGV4dC1hbGlnbjpjZW50ZXI7Ij4KICAgICAgICAgICAgICAg
+IFBvdXIgdG91dGUgcXVlc3Rpb24sIG5vdHJlIHNlcnZpY2UgY2xpZW50IHJlc3RlIMOgIHZvdHJl
+IGRpc3Bvc2l0aW9uLgogICAgICAgICAgICAgIDwvcD4KICAgICAgICAgICAgPC90ZD4KICAgICAg
+ICAgIDwvdHI+CiAgICAgICAgICA8dHI+CiAgICAgICAgICAgIDx0ZCBzdHlsZT0iYmFja2dyb3Vu
+ZC1jb2xvcjojZjBmMGYwOyB0ZXh0LWFsaWduOmNlbnRlcjsgcGFkZGluZzoyMHB4OyBmb250LXNp
+emU6MTJweDsgY29sb3I6Izg4ODsiPgogICAgICAgICAgICAgIMKpIExlIE1vbmRlIC0gVG91cyBk
+cm9pdHMgcsOpc2VydsOpczxiciAvPgogICAgICAgICAgICAgIDxhIGhyZWY9IiMiIHN0eWxlPSJj
+b2xvcjojODg4OyB0ZXh0LWRlY29yYXRpb246bm9uZTsiPkfDqXJleiB2b3MgcHLDqWbDqXJlbmNl
+cyBkJ2Fib25uZW1lbnQ8L2E+CiAgICAgICAgICAgIDwvdGQ+CiAgICAgICAgICA8L3RyPgogICAg
+ICAgIDwvdGFibGU+CiAgICAgIDwvdGQ+CiAgICA8L3RyPgogIDwvdGFibGU+CjwvYm9keT4KPC9o
+dG1sPjwhLS0gODM2NiAtLT4=
+
+--===============0961793651892891826==--

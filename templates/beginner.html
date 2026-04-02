@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beginner Guide</title>
+    <link rel="stylesheet" href="../static/css/styles.css">
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <h1>Beginner Guide - Learn Phishing Basics</h1>
+            <nav>
+                <ul class="navbar">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="beginner.html">Beginner</a></li>
+                    <li><a href="advanced.html">Advanced</a></li>
+                    <li><a href="analyzer.html">Analyzer</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                    <li><a href="about_us.html">About us</a></li>
+                </ul>
+            </nav>
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                🌙
+            </button>
+        </header>
+        <main>
+            <h2>What is Phishing?</h2>
+            <p>
+                Phishing is a type of cyber attack where attackers try to trick you into giving them sensitive information like your passwords, credit card numbers, or personal data by pretending to be someone you trust (a bank, a company, or even a friend).
+            </p>
+
+            <img src="../static/img/troie.jpg" alt="Phishing mail" style="max-width: 75%; margin-top: 20px; display: block; margin-left: auto; margin-right: auto; background-color: white; padding: 10px; border-radius: 8px; box-shadow: 0 0 8px rgba(0,0,0,0.2);">
+
+            <p style="text-align: center; font-style: italic; font-size: 0.9em;">
+                Just like the Greeks used the Trojan Horse to deceive the Trojans and gain access to their city, modern attackers use deceptive emails and fake websites to gain access to your personal information.
+            </p>
+
+            <p style="text-align: center; font-size: 0.8em; color: gray;">
+                Image source: <a href="https://www.grunge.com/237323/the-trojan-war-finally-explained/" target="_blank">Grunge</a>
+            </p>
+
+            <h3>📜 History of Phishing</h3>
+            <p>
+                The term <strong>“phishing”</strong> emerged in the <strong>1990s</strong>, when early cybercriminals began tricking users into giving away their passwords and credit card numbers by impersonating trusted services-most notably <strong>AOL (America Online)</strong>. These early attacks were relatively simple but highly effective against unaware users.
+            </p>
+            <p>
+                Over time, phishing has evolved into a more <strong>sophisticated and targeted threat</strong>, using fake websites, email spoofing, and social engineering techniques to deceive even tech-savvy users.
+            </p>
+            <p>
+                Since <strong>2020</strong>, the global rise of <strong>remote work</strong> and a growing dependency on digital communications-especially during the <strong>COVID-19 pandemic</strong>-have created new attack surfaces. Cybercriminals took advantage of uncertainty and fear, launching large-scale phishing campaigns disguised as pandemic alerts, financial aid offers, or health updates.
+            </p>
+            <p>
+                Today, phishing remains the most common entry point for cyberattacks and continues to evolve with the digital landscape.
+            </p>
+
+            <h3>📊 Key Statistics</h3>
+            <h4>🌍 In the world</h4>
+            <ul>
+                <li>In 2023, <strong>36% of data breaches involved phishing</strong>, one of the most common initial attack vectors.<br>
+                    <small><em>Source: Verizon Data Breach Investigations Report 2023</em></small>
+                </li>
+                <li>Over <strong>3.4 billion phishing emails</strong> are sent every day.<br>
+                    <small><em>Source: CISCO Annual Cybersecurity Report</em></small>
+                </li>
+                <li>The average cost of a phishing attack for a mid-sized company: <strong>$1.6 million USD</strong>.<br>
+                    <small><em>Source: Ponemon Institute</em></small>
+                </li>
+            </ul>
+
+            <h4>🇫🇷 In France</h4>
+            <ul>
+                <li><strong>Over 70% of French companies</strong> reported at least one phishing attempt in 2023.<br>
+                    <small><em>Source: CESIN - Club des Experts de la Sécurité de l'Information</em></small>
+                </li>
+                <li>The <strong>ANSSI</strong> (National Cybersecurity Agency of France) reports a <strong>steady increase</strong> in phishing reports on the portal 
+                    <a href="https://www.cybermalveillance.gouv.fr" target="_blank">cybermalveillance.gouv.fr</a>.
+                </li>
+                <li>In 2024, phishing attempts via SMS (<em>smishing</em>) surged, often in the form of fake delivery or tax-related messages.</li>
+            </ul>
+
+            <h3>🕵️‍♂️ How to Spot a Phishing Email</h3>
+            <p>Phishing emails often follow patterns that can be spotted if you know what to look for. Here's a quick guide to help you evaluate an email's legitimacy:</p>
+
+            <ul>
+                <li><strong>Urgent or alarming tone:</strong> Phrases like “Your account will be closed!” are designed to create panic and push you to act quickly without thinking.</li>
+                <li><strong>Suspicious sender address:</strong> Even if the name looks familiar, check the full email address, often it's slightly off or entirely unrelated to the real source.</li>
+                <li><strong>Strange or misspelled links:</strong> Hover over links before clicking. Look for typos or mismatches like <i>amaz0n.com</i> or unexpected domains.</li>
+                <li><strong>Unexpected attachments:</strong> Be cautious with files you weren't expecting, especially .zip, .exe, or unknown file types.</li>
+                <li><strong>Poor grammar or spelling:</strong> Many phishing emails contain subtle language errors that can signal something is off.</li>
+                <li><strong>Unfamiliar requests:</strong> Emails asking for login credentials, personal info, or money transfers are red flags.</li>
+                <li><strong>Always pause before acting:</strong> Take a moment to verify the message. If in doubt, ask someone you trust or visit the official website directly.</li>
+            </ul>
+
+            <h3>📦 Real-life Example of a Parcel Delivery Phishing Scam</h3>
+            <p>
+                The image below shows a classic phishing attempt using a fake Chronopost delivery notification. This type of scam is widespread because it plays on user's curiosity and impatience. Several red flags can be spotted:
+            </p>
+            <ul>
+                <li>A sender email address that has no link to the official website (in this case, a domain ending in <code>.c3e.capps.com.ru</code>).</li>
+                <li>An urgent and impersonal message (“Vous avez (1) colis en attente de livraison.”).</li>
+                <li>Redirect buttons encouraging users to click hastily (“CONFIRMEZ MAINTENANT”, “SUIVI VOTRE LIVRAISON”).</li>
+            </ul>
+            <p>
+                These attempts often aim to steal your personal or banking information via a fake tracking page. If you receive such an email, do not click on any links. Instead, go directly to the official website of the delivery company to verify the message's legitimacy.
+            </p>
+
+            <img src="../static/img/phishing_mail_colis.png" alt="Phishing mail" style="max-width: 75%; margin-top: 20px; display: block; margin-left: auto; margin-right: auto; background-color: white; padding: 10px; border-radius: 8px; box-shadow: 0 0 8px rgba(0,0,0,0.2);">
+
+            <p style="text-align: center; font-size: 0.8em; color: gray;">
+                Image source: <a href="" target="_blank">Maël</a>
+            </p>
+
+            <h3>🧠 Cognitive Biases & Manipulation</h3>
+            <p>
+                Phishing isn't only a technical threat, it's a psychological one. Cybercriminals rely heavily on <strong>cognitive biases</strong> and <strong>emotional manipulation</strong> to trick users into clicking links, downloading files, or disclosing sensitive data. By understanding these mental shortcuts, you can become more resistant to manipulation.
+            </p>
+            <ul>
+                <li><strong>Urgency Bias:</strong> “Act now or lose access!” These messages exploit our instinct to respond quickly in emergencies, bypassing logic and caution.</li>
+                <li><strong>Authority Bias:</strong> Messages from “official” sources like CEOs, banks, or IT staff play on our tendency to trust authority figures without questioning them.</li>
+                <li><strong>Familiarity Bias:</strong> When emails mimic known logos, layouts, or language, users let their guard down because the content feels legitimate and expected.</li>
+                <li><strong>Reward Bias:</strong> Fake contests and prizes tap into our desire for gain. “You've won a gift card!” is designed to trigger impulsive clicks.</li>
+                <li><strong>Fear Bias:</strong> Threats like “Your account has been compromised” cause anxiety, pushing users to act out of panic rather than reason.</li>
+            </ul>
+
+            <p>
+                Even well-trained individuals can fall victim under pressure. That's why phishing awareness training should go beyond technical cues and include psychological education. The best defense is a mix of knowledge, critical thinking, and a healthy dose of skepticism.
+            </p>
+
+
+            <h3>📚 Types of Phishing Attacks</h3>
+            <p>Phishing isn't just about fake emails. Attackers use many different tactics depending on their goals and targets. Here are the most common types you should know:</p>
+            <ul>
+                <li><strong>Email Phishing:</strong> The most common type. Attackers send fake emails that appear to be from trusted companies to steal credentials or financial information.</li>
+                <li><strong>Spear Phishing:</strong> Highly targeted attacks aimed at specific individuals using personalized information.</li>
+                <li><strong>Whaling:</strong> A form of spear phishing that targets high-profile individuals like CEOs or executives.</li>
+                <li><strong>Business Email Compromise (BEC):</strong> Attackers impersonate a company executive or partner to trick employees into transferring money or data.</li>
+                <li><strong>Clone Phishing:</strong> Attackers create nearly identical versions of legitimate emails but change links or attachments to malicious ones.</li>
+                <li><strong>Vishing (Voice Phishing):</strong> Phone scams where attackers impersonate banks, tech support, or government agents to steal sensitive data.</li>
+                <li><strong>Smishing (SMS Phishing):</strong> Phishing attempts via SMS or messaging apps, often impersonating delivery services or institutions.</li>
+                <li><strong>Social Media Phishing:</strong> Fake accounts, DMs, or comments on platforms like Instagram, Facebook, or Twitter offering fake support or prizes.</li>
+                <li><strong>Evil Twin Phishing:</strong> Attackers set up a fake Wi-Fi hotspot with a name similar to a legitimate network to capture data when users connect.</li>
+                <li><strong>Pharming:</strong> Users are redirected from legitimate websites to malicious ones without their knowledge often through DNS poisoning or malware.</li>
+                <li><strong>Search Engine Phishing:</strong> Fake websites appear in search results and trick users into visiting them by offering fake downloads, discounts, or services.</li>
+            </ul>
+            <p>
+                As phishing techniques become more varied and sophisticated, staying informed is key. The diagram below summarizes the main forms of phishing and the vectors through which they're delivered.
+            </p>
+
+            <img src="../static/img/type_phishing.png" alt="Phishing mail" style="max-width: 50%; margin-top: 20px; display: block; margin-left: auto; margin-right: auto; background-color: white; padding: 10px; border-radius: 8px; box-shadow: 0 0 8px rgba(0,0,0,0.2);">
+
+            <p style="text-align: center; font-size: 0.8em; color: gray;">
+                Image source: <a href="https://www.pandasecurity.com/en/mediacenter/types-of-phishing/" target="_blank">Pandasecurity</a>
+            </p>
+
+            <h3>🛡️ How to Protect Yourself from Phishing</h3>
+            <p>Here are simple but powerful actions you can take to reduce your chances of falling victim to a phishing attack:</p>
+            <ul>
+                <li><strong>Think before you click:</strong> If a message contains a link that feels suspicious or unexpected, don't click it. Instead, visit the official website directly by typing the address yourself.</li>
+                <li><strong>Activate multi-factor authentication (2FA):</strong> Even if someone steals your password, 2FA can block unauthorized access by requiring a second step (like a code sent to your phone). For example, Google Authenticator.</li>
+                <li><strong>Inspect the sender's email address:</strong> Just because a name looks familiar doesn't mean the email is genuine. Look carefully at the full email address it may have unusual domains or slight typos.</li>
+                <li><strong>Keep everything updated:</strong> Regularly update your operating system, browser, and apps to patch security flaws that attackers could exploit.</li>
+                <li><strong>Stay informed:</strong> Follow trusted cybersecurity sources and learn to recognize the latest phishing tactics. Being aware is half the battle.</li>
+                <li><strong>Never share sensitive info by email:</strong> Legitimate companies will never ask for your password or bank details by email or SMS.</li>
+            </ul>
+            <p>
+                💡 <em>Bonus tip:</em> If you're not sure about a message, ask someone you trust or search online to see if others have reported it as a scam.
+            </p>
+
+
+            <h3>📉 Impact of Phishing (Individuals & Businesses)</h3>
+            <p>Phishing can have serious consequences whether you're an individual or a company. Here's how:</p>
+
+            <h4>👤 For Individuals</h4>
+            <ul>
+                <li><strong>Financial Loss:</strong> Attackers may steal your banking information, leading to unauthorized payments or emptied accounts.</li>
+                <li><strong>Account Compromise:</strong> Emails, social media, or cloud storage can be accessed and misused.</li>
+                <li><strong>Identity Theft:</strong> Your personal data can be used to impersonate you, open accounts, or commit fraud in your name.</li>
+                <li><strong>Emotional Stress:</strong> Victims often feel embarrassed, violated, or anxious after a scam.</li>
+            </ul>
+
+            <h4>🏢 For Businesses</h4>
+            <ul>
+                <li><strong>Data Breach:</strong> One compromised employee account can lead to mass leaks of confidential or customer data.</li>
+                <li><strong>Financial Damage:</strong> BEC (Business Email Compromise) attacks cost companies billions globally every year.</li>
+                <li><strong>Reputation Damage:</strong> Customers lose trust if a breach exposes sensitive information.</li>
+                <li><strong>Operational Disruption:</strong> Ransomware or account lockouts can paralyze business activities.</li>
+                <li><strong>Legal Penalties:</strong> Companies can face fines under regulations like GDPR after a phishing-induced data leak.</li>
+            </ul>
+
+            <p>
+                <strong>What is GDPR?</strong> The General Data Protection Regulation is a European Union law that sets strict rules for how organizations handle personal data. Non-compliance can lead to severe financial penalties.
+            </p>
+      
+            <h3>🌐 Useful Resources</h3>
+            <ul>
+                <li><a href="https://www.cybermalveillance.gouv.fr" target="_blank">Cybermalveillance.gouv.fr</a> (Official French platform for cybersecurity assistance and awareness)</li>
+                <li><a href="https://haveibeenpwned.com" target="_blank">HaveIBeenPwned.com</a> (Tool to check if your email or data has been leaked in a breach)</li>
+                <li><a href="https://www.antiphishing.org" target="_blank">Anti-Phishing Working Group</a> (International organization focused on eliminating phishing and cybercrime)</li>
+                <li><a href="https://www.anssi.gouv.fr" target="_blank">ANSSI</a> (France's national cybersecurity agency)</li>
+            </ul>
+            <section style="margin-top: 40px; text-align: center;">
+                <h3>📈 Ready to Go Further?</h3>
+                <p>If you feel confident with the basics, dive into more sophisticated phishing methods and defense strategies in the advanced section.</p>
+                <a href="advanced.html" style="display: inline-block; margin-top: 10px; padding: 10px 20px; background-color: #005f73; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">
+                    ➡️ Go to Advanced Mode
+                </a>
+            </section>        
+        </main>
+        <footer>
+            <p>&copy; 2025 Phishing Prevention Platform. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="../static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+.theme-toggle {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin-left: 10px;
+    color: white;
+    z-index: 1000;
+}
+
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+body.dark-mode header {
+    background-color: #1f1f1f;
+}
+
+body.dark-mode main {
+    background-color: #1e1e1e;
+    box-shadow: none;
+}
+
+body.dark-mode footer {
+    background-color: #1f1f1f;
+}
+
+body.dark-mode a {
+    color: #90caf9;
+}
+
+body.dark-mode .theme-toggle {
+    color: #f1c40f;
+}
+
+body.dark-mode #resultContainer {
+    background-color: #1e1e1e;
+    border-color: #444;
+}
+
+body.dark-mode #resultOutput {
+    color: #e0e0e0;
+    background-color: #1e1e1e;
+}
+
+body.dark-mode .feature {
+    background-color: #1f2b33;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .feature a {
+    color: #90caf9;
+}
+
+body.dark-mode .feature a:hover {
+    color: #ffffff;
+}
+
+body.dark-mode form#uploadForm {
+    background-color: #1f2b33;
+}
+
+body.dark-mode form#uploadForm button {
+    background-color: #00707f;
+    color: white;
+}
+
+body.dark-mode form#uploadForm button:hover {
+    background-color: #0a9396;
+}
+
+body.dark-mode section[style*="background-color: #fff3cd"] {
+    background-color: #333319 !important;
+    border-left-color: #b89f00 !important;
+    color: #f8f9fa;
+}
+
+body.dark-mode section ul li {
+    color: #e0e0e0;
+}
+
+body.dark-mode #quiz h3 {
+    background-color: #1f2b33;
+    border-left: 5px solid #90caf9;
+    color: #e0e0e0;
+}
+
+body.dark-mode #result {
+    color: #ffffff;
+}

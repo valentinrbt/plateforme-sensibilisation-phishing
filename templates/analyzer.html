@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Analyzer</title>
+    <link rel="stylesheet" href="../static/css/styles.css">
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <h1>Email Analyzer - Detect Phishing Threats</h1>
+            <nav>
+                <ul class="navbar">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="beginner.html">Beginner</a></li>
+                    <li><a href="advanced.html">Advanced</a></li>
+                    <li><a href="analyzer.html">Analyzer</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                    <li><a href="about_us.html">About us</a></li>
+                </ul>
+            </nav>
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                🌙
+            </button>
+        </header>
+        <main>
+            <h2>Email Analyzer</h2>
+            <p>
+                This tool allows you to analyze <strong>.eml</strong> files to identify potential phishing threats. It extracts the sender's information, checks if the domain is trusted, and scans for suspicious links.
+            </p>
+
+            <section style="margin-top: 30px; background-color: #fff3cd; border-left: 6px solid #ffecb5; padding: 15px; border-radius: 8px;">
+                <strong>⚠️ Important:</strong> This tool performs a static analysis. It doesn't check real-time blacklists or scan the links' content. Always combine it with human review and security software.
+            </section>
+
+            <section style="margin-top: 30px;">
+                <form id="uploadForm">
+                    <label for="emlFile" style="display: block; margin-bottom: 10px; font-weight: bold;">Upload an email file (.eml):</label>
+                    <input type="file" name="emlFile" id="emlFile" accept=".eml" required>
+                    <br><br>
+                    <button type="submit">Analyze Email</button>
+                </form>
+            </section>
+
+            <div id="resultContainer">
+                <div id="loader" style="display: none; font-weight: bold; color: #005f73;">
+                    Analyzing...
+                </div>
+                <p id="resultOutput">
+                    <span id="resultText"></span>
+                    <span id="logsText"></span>
+                </p>
+            </div>
+        <button id="downloadLogsBtn" class="primary-button" style="display: none;">Download the logs</button>
+        </main>
+        <footer>
+            <p>&copy; 2025 Phishing Prevention Platform. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="../static/js/main.js"></script>
+    <script src="../static/js/analyzer.js"></script>
+</body>
+</html>

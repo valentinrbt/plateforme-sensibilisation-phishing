@@ -1,0 +1,2250 @@
+Delivered-To: maelfauquette@gmail.com
+Received: by 2002:a05:6214:320d:b0:6d9:5e7:a538 with SMTP id qj13csp5211758qvb;
+        Sat, 18 Jan 2025 10:02:06 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IGCAiyKeBfmRVrsgXSHm72Klfkf+xVt7/7TsJKTnL5HXLZfyd+43IzdWDxZGt3rmhV8TmOH
+X-Received: by 2002:a5d:47c2:0:b0:385:e8ce:7483 with SMTP id ffacd0b85a97d-38bf56555admr4959282f8f.4.1737223325912;
+        Sat, 18 Jan 2025 10:02:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1737223325; cv=none;
+        d=google.com; s=arc-20240605;
+        b=GviOqnxX+H9zk9X44GeU1DawgY47I37o5OdAp1xfNeQjbch3j+0pvRPzMJ7Qsp0gzM
+         TGr0pvhr9vpl5KX8TqfZolUIKk6/pVdUyL4G/tU4tJJnf0ncRbynciFgxWW3e7iEYlt8
+         /TbqiYXFlklLjM9bcTo9QpXA42OmPeGoD+2gaX/mzY98O0sTj8lyP4X/xw8q6iRBl7ei
+         gNuFy2CAJsRlduHmwCPQtTy6lwAUQGSwoRxyEskFzJ4ST+KzFC96yuSpki3JFX2WCgZz
+         sCZE1R3Arv9uc/HlOqDbejGaRU58wGdNphnichoTMBkfYGc8wb4Pf/rARCbQazrh7vNp
+         8qpg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=date:message-id:mime-version:feedback-id:precedence
+         :list-unsubscribe:list-unsubscribe-post:subject:reply-to:sender:from
+         :to:dkim-signature:dkim-signature;
+        bh=a/8pycxR0Bd7SdFdGRPqPGwFtWuUfwSbdvDeStidwkQ=;
+        fh=tpBcGkVtxBbIoRHj4D9CQtekLLUELBuxR6m+oaKvONo=;
+        b=d6wBY4TmUqq0DIC1JAxno/TGXFjrwmJxDCVjpc0Ui0AcWoioFs65N09kC2/vfCTXrN
+         iydLRMcdZHmY6hICV008yO6PHpzYJtKJo2SCaEQwEznyXarkQGG4OznjMl1rGsqhnoNI
+         04TcWgUAFmNSux3G9hd8nYmyhcx9jzK7wljf/IjR6WUTZAjR931QerNtWPgRv7YOuNtP
+         CltaATC017vZl8HPPI/5hCwK/cJ4aAOdLD9kLXBceHQIOsh2zbFkHw6mqM7OIWPXO92/
+         Sd5GUSyvG85SHtjd0AM1sm4HO77Qkzk+by8C2sorCLNIJtLT1e8ApMPJMG1SjvdxNWQG
+         fIaw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@lescrous.fr header.s=iroquois2048 header.b=Q4VR4zd3;
+       dkim=pass header.i=@iro4.com header.s=auth1024 header.b=qu+zAsUZ;
+       spf=pass (google.com: domain of p-320253932-302220332-c-481526336@national.lescrous.fr designates 54.36.219.65 as permitted sender) smtp.mailfrom=P-320253932-302220332-C-481526336@national.lescrous.fr;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=lescrous.fr
+Return-Path: <P-320253932-302220332-C-481526336@national.lescrous.fr>
+Received: from mail65.p2.iroquois.fr (mail65.p2.iroquois.fr. [54.36.219.65])
+        by mx.google.com with ESMTPS id ffacd0b85a97d-38bf3216275si3597620f8f.181.2025.01.18.10.02.05
+        for <maelfauquette@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 18 Jan 2025 10:02:05 -0800 (PST)
+Received-SPF: pass (google.com: domain of p-320253932-302220332-c-481526336@national.lescrous.fr designates 54.36.219.65 as permitted sender) client-ip=54.36.219.65;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@lescrous.fr header.s=iroquois2048 header.b=Q4VR4zd3;
+       dkim=pass header.i=@iro4.com header.s=auth1024 header.b=qu+zAsUZ;
+       spf=pass (google.com: domain of p-320253932-302220332-c-481526336@national.lescrous.fr designates 54.36.219.65 as permitted sender) smtp.mailfrom=P-320253932-302220332-C-481526336@national.lescrous.fr;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=lescrous.fr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=iroquois2048; d=lescrous.fr;
+ h=To:From:Sender:Reply-to:Subject:List-Unsubscribe-Post:List-Unsubscribe:
+ Feedback-ID:MIME-Version:Content-Type:Message-ID:Date:From:To:Subject:CC:Date;
+ i=newsletter@national.lescrous.fr;
+ bh=a/8pycxR0Bd7SdFdGRPqPGwFtWuUfwSbdvDeStidwkQ=;
+ b=Q4VR4zd3AJbF7adgICU4VQnqCE76Fk6lT0T/fLcrYiJSCi7pV4OLZmpcFr88qas+sMJbQrO/7pev
+   gSVc44wtFjK1QiOpjYdFpUVsgdMwzIKIz4HU4N25I0N6zvE1ngCaHwBQckNIs1xVit6uuWZMnY9P
+   eoelpZURHQOb4UyPlY04WQmVEV1SB1FeFfwddQnb0ap6mFiUrxkJtnCF4E8NdDCD8KpoA424N1Cu
+   pdGkAUQwJdHvDDPSpltRflGUtPNq8hSXyOKP2LzRvJiOvGrde63cvusMGNDPZPVZBF3c7n7dCC8Y
+   tOL4lntlW0XXUCh3UCFcI5G8Kex9P+BSA5dSIg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=auth1024; d=iro4.com;
+ h=To:From:Sender:Reply-to:Subject:List-Unsubscribe-Post:List-Unsubscribe:
+ Feedback-ID:MIME-Version:Content-Type:Message-ID:Date:From:To:Subject:CC:Date;
+ bh=a/8pycxR0Bd7SdFdGRPqPGwFtWuUfwSbdvDeStidwkQ=;
+ b=qu+zAsUZElG03mjbNujxotD2Rg8y9qLwHHBLU6uxuukPE20DPq8avITN8GQoig4ux/+iFM05Il76
+   Xq6TRZXwy1k32Lt0EBDtsPcAEK5VzvkFgxjlUeDU4q1PMdyohlK6mIGW2mOm5Xi2DgoZQogE/eji
+   VT7a5HhuaJMUKVlDzS9WqpfKb3L8UJb4lV4cpbexpJyf6vxC+HKogVqXXIa9hfmjXWaCqQCfPDIS
+   fs/JMmtmr4yRJU8woiruK2GpheGU2WrHf2bMX2MwQ4Fkv7Ce9FF901wGLMJBx9cpyL5ClyofN7rp
+   cXY+t7foHvmGaoQADfm9Kj0iWgWGJ5eIraSIJA==
+Received: by mail65.p2.iroquois.fr id hhfm9q37jcct for <maelfauquette@gmail.com>; Sat, 18 Jan 2025 19:01:15 +0100 (envelope-from <P-320253932-302220332-C-481526336@national.lescrous.fr>)
+To: "maelfauquette@gmail.com" <maelfauquette@gmail.com>
+From: Les Crous <newsletter@national.lescrous.fr>
+Sender: Les Crous <newsletter@national.lescrous.fr>
+Reply-to: newsletter@national.lescrous.fr
+Subject: [Les Crous] Les news de janvier
+X-Priority: 3
+X-Mailer: Powow4
+X-Complaints-To: postmaster@iroquois.fr
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Unsubscribe: <mailto:P-U-320253932-302220332-C-481526336@national.lescrous.fr>, <https://powow4.iroquois.fr/unsubscribe.php?p=aj00ODE1MjYzMzY7az07bD07bT0zMDIyMjAzMzI7bz0zMjAyNTM5MzI7cD1TdWJzY3JpYmVyLlVuc3Vic2NyaWJlO3E9Q2FtcGFpZ247aD0%3D>
+X-MessageID: P-481526336-302220332-320253932-607760-44-548869184-44-44
+X-Report-Abuse-To: <https://pwlink.national.lescrous.fr/report_abuse.php?mid=481526336-302220332-320253932-607760-44-548869184-44-44>
+Precedence: bulk
+Feedback-ID: C:481526336:320253932:Powow4
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="b1_ca362d75793c82339606d3d730a91ed7"
+Message-ID: <0.0.6.35.1DB69D2F7B17676.0@mail65.p2.iroquois.fr>
+Date: Sat, 18 Jan 2025 19:02:05 +0100
+
+
+--b1_ca362d75793c82339606d3d730a91ed7
+Content-Type: text/plain; charset = "utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+       =20
+=09* E-mail  =20
+
+=09=09  VOIR VERSION NAVIGATEUR=EF=BB=BF {1} =20
+
+=09=09 {2}
+
+=09BESOIN D=E2=80=99UN JOB ? RDV SUR JOBAVIZ !
+Les Crous mettent =C3=A0 votre disposition Jobaviz, un site de petites
+annonces de job compatibles avec vos =C3=A9tudes. Vous avez la
+possibilit=C3=A9 de vous cr=C3=A9er des profils de recherche, mais aussi de
+cr=C3=A9er un CV consultable par les employeurs.
+=C3=89TAPE 1 : Connectez-vous avec MSE, puis personnalisez votre profil.
+=C3=89TAPE 2 : Consultez les annonces que Jobaviz a trouv=C3=A9es pour vous=
+.
+=C3=89TAPE 3 : Contactez l'employeur ou, si vous avez rempli votre CV,
+attendez qu'il vous contacte.
+
+=09=09 {3}
+
+=09NQT AIDE =C3=A0 L=E2=80=99INSERTION DES JEUNES ISSUS DE QUARTIERS PRIORI=
+TAIRES
+OU DE MILIEUX D=C3=A9FAVORIS=C3=A9S
+Gr=C3=A2ce =C3=A0 plus de 1 000 partenaires engag=C3=A9s, l'association NQT=
+ (Nos
+quartiers ont du talent) vous accompagnent dans votre recherche
+d=E2=80=99emploi, d=E2=80=99alternance, de stage ou dans la cr=C3=A9ation d=
+e votre
+entreprise ! Avec NQT, b=C3=A9n=C3=A9ficiez :=20
+
+=09* d'un accompagnement personnalis=C3=A9 par un cadre en activit=C3=A9 ;=
+=20
+=09* des outils et services num=C3=A9riques pour d=C3=A9velopper vos
+comp=C3=A9tences et am=C3=A9liorer vos candidatures ;=20
+=09* des ateliers participatifs.=20
+
+Si vous avez moins de 31 ans, un bac+3 que vous =C3=AAtes =C3=A0 la recherc=
+he
+d=E2=80=99un emploi, d=E2=80=99une alternance, d=E2=80=99un stage ou que vo=
+us souhaitez
+cr=C3=A9er votre entreprise, venez nous REJOINDRE GRATUITEMENT !
+
+=09=09 {4}
+
+=09VOUS =C3=AATES =C3=A9TUDIANT EN MASTER 1 OU MASTER 2, =C3=A0 LA RECHERCH=
+E D=E2=80=99UN
+STAGE, D=E2=80=99UNE ALTERNANCE OU D=E2=80=99UN EMPLOI ? L'APEC VOUS ACCOMP=
+AGNE !
+Vous =C3=AAtes =C3=A9tudiant en Master 1 ou Master 2, =C3=A0 la recherche d=
+=E2=80=99un
+stage, d=E2=80=99une alternance ou d=E2=80=99un emploi ? Quel que soit votr=
+e lieu
+de r=C3=A9sidence, les conseillers de l=E2=80=99Apec sont =C3=A0 vos c=
+=C3=B4t=C3=A9s partout
+en France pour donner un coup de pouce =C3=A0 votre projet professionnel !
+D=C3=A9couvrez tous les services et outils gratuits =C3=A0 votre dispositio=
+n
+pour trouver des offres, perfectionner vos candidatures et r=C3=A9ussir
+vos entretiens de recrutement=20
+
+=09=09 {5}
+
+=09=09 {6}=20
+
+=09ETUDIANT BOURSIER, VOUS =C3=AATES ATTIR=C3=A9 PAR LA FONCTION PUBLIQUE
+D=E2=80=99=C3=89TAT OU TERRITORIALE ?
+
+=09VOUS SOUHAITEZ MAXIMISER VOS CHANCES DE R=C3=A9USSIR LES CONCOURS DE
+L=E2=80=99ENCADREMENT SUP=C3=A9RIEUR DE LA FONCTION PUBLIQUE ?
+
+=09Le plan Talents du service public permet notamment aux =C3=A9tudiants
+boursiers d=E2=80=99int=C3=A9grer l=E2=80=99une des 100 Pr=C3=A9pas Talents=
+ en France
+m=C3=A9tropolitaine et en Outre-mer. Une ambition commune : r=C3=A9ussir le=
+s
+concours de la fonction publique et servir l=E2=80=99int=C3=A9r=C3=AAt g=
+=C3=A9n=C3=A9ral.
+
+=09L=E2=80=99Institut National du Service Public (INSP) et l=E2=80=99Instit=
+ut
+National des =C3=89tudes Territoriales (INET) vous invitent =C3=A0 un
+webinaire d'information pour tout savoir sur leurs classes "Pr=C3=A9pas
+Talents" de Nantes, Paris et Strasbourg.
+
+=09Rendez-vous le 31 janvier 2025 de 18h00 =C3=A0 20h00 !=20
+
+=09Inscriptions sur INSP.GOUV.FR/PREPAS-TALENTS {7} Les candidatures aux
+classes "PR=C3=A9PAS TALENTS" INSP-INET ouvriront =C3=A0 partir du lundi 27
+janvier 2025 !
+
+=09=09 {8}
+
+=09PLUT=C3=B4T INT=C3=A9RESS=C3=A9 PAR UNE CARRI=C3=A8RE JURIDIQUE ?
+
+=09Pr=C3=A9parez le concours de l=E2=80=99Ecole Nationale de la Magistratur=
+e (ENM)
+au sein d=E2=80=99une des 7 =C2=AB Pr=C3=A9pas Talents ENM =C2=BB. Les pr=
+=C3=A9pas talents
+ENM c=E2=80=99est :
+
+=09* 7 classes pouvant accueillir 118 =C3=A9l=C3=A8ves au total =C3=A0 Pari=
+s,
+Bordeaux, Douai, Lyon, Besan=C3=A7on, Orl=C3=A9ans et Limoges
+=09* Jusqu=E2=80=99=C3=A0 15 % des places au concours de l=E2=80=99ENM offe=
+rtes aux
+=C3=A9l=C3=A8ves issus des classes pr=C3=A9pas
+=09* Une bourse mensuelle minimale de 382.80=E2=82=AC (montant 2024-2025), =
+=C3=A0
+laquelle s=E2=80=99ajoute une aide financi=C3=A8re annuelle de 4 000 euros
+
+=09* Un dipl=C3=B4me d=E2=80=99=C3=A9tablissement ENM =C2=AB Culture juridi=
+que et
+pratiques judiciaires =C2=BB =C3=A0 l=E2=80=99issue de la formation
+
+Les inscriptions aux classes Pr=C3=A9pas Talents ENM sont ouvertes du 20
+JANVIER JUSQU=E2=80=99AU 2 MARS 2025.
+
+=09=09 {9}
+
+=09TEMPS FORT M=C3=A9TIERS DES ARTS ET DE LA CULTURE : UNE OPPORTUNIT=C3=
+=A9 POUR
+R=C3=A9FL=C3=A9CHIR =C3=A0 VOTRE ORIENTATION !
+Du vendredi 24 janvier au dimanche 2 f=C3=A9vrier 2025, les m=C3=A9tiers qu=
+i
+font la culture (de l'=C3=A9dition =C3=A0 l'industrie musicale en passant p=
+ar
+le spectacle vivant et bien d'autres disciplines encore) sont =C3=A0
+l'honneur sur le pass Culture. Le format =E2=80=9CVis ma vie=E2=80=9D facil=
+ite la
+mise en relation des 15-20 ans avec des professionnels de la culture.
+Profitez de ces temps d'=C3=A9changes d'une ou deux heures, propos=C3=A9s p=
+ar
+les acteurs culturels pr=C3=A9sents sur le pass Culture pour travailler
+votre orientation et d=C3=A9couvrir les m=C3=A9tiers de l'art et de la cult=
+ure
+!
+
+=09=09 {10}
+=09=09 {11}
+
+=09ET SI VOTRE EXP=C3=A9RIENCE =C3=A9TUDIANTE AIDAIT DES LYC=C3=A9ENS ?
+=C3=80 l'approche des v=C5=93ux Parcoursup, les terminales ont mille questi=
+ons
+en t=C3=AAte : contenu des cours, charge de travail, rythme, d=C3=A9bouch=
+=C3=A9s,
+vie =C3=A9tudiante... Qui mieux que vous pour leur r=C3=A9pondre ?=20
+Quelques minutes suffisent pour r=C3=A9pondre =C3=A0 leurs questions, parta=
+ger
+vos conseils et les rassurer.
+
+=09=09 {12}
+
+=09=09 {13}
+
+=09Des campagnes de communication sur la vie =C3=A9tudiante peuvent =C3=
+=AAtre
+r=C3=A9alis=C3=A9es via mail ou sms. L'envoi de ce mail a =C3=A9t=C3=A9 fai=
+t par le
+CNOUS, sans transmission d'aucune donn=C3=A9e personnelle =C3=A0 nos
+partenaires. Conform=C3=A9ment au R=C3=A8glement G=C3=A9n=C3=A9ral sur la P=
+rotection
+des donn=C3=A9es, adopt=C3=A9 le 14 avril 2016, vous b=C3=A9n=C3=A9ficiez d=
+'un droit
+d'acc=C3=A8s, de rectification, de portabilit=C3=A9, d'effacement de celui-=
+ci
+ou d'une limitation de traitement des donn=C3=A9es. Vous pouvez exercer
+vos droits en suivant les consignes d=C3=A9sign=C3=A9es dans la notice
+d'information de la plateforme MesServices : =20
+https://www.messervices.etudiant.gouv.fr/envole/page/?t=3Dmentions_legales#=
+infosdonneespersonnelles
+ {14}  ou en vous adressant au D=C3=A9l=C3=A9gu=C3=A9 =C3=A0 la protection =
+des
+donn=C3=A9es de votre Crous.
+
+=09=09 {15}
+=09=09 {16} {17}
+
+ =20
+
+URLs:
+------
+{1}https://pwlink.national.lescrous.fr/web_browser.php?p=3DYT00ODE1MjYzMzY7=
+Yj00NDtjPTQ0O2Q9MzAyMjIwMzMyO2U9NTQ4ODY5MTg0O2Y9MzIwMjUzOTMyO2g9
+{2} https://www.lescrous.fr/
+{3} https://www.jobaviz.fr/
+{4} https://app.nqt.fr/register
+{5} https://www.apec.fr/candidat.html
+{6}
+https://www.youtube.com/watch?v=3DyWN6ajwHfjQ&amp;ab_channel=3DLesCrous
+{7}HTTPS://INSP.GOUV.FR/CONCOURS/PREPARATION-AUX-CONCOURS/CLASSES-PREPARATO=
+IRES-TALENTS
+{8}
+https://insp.gouv.fr/concours/preparation-aux-concours/classes-preparatoire=
+s-talents
+{9} https://www.enm.justice.fr/concours/preparer-lenm
+{10}
+https://r.email.passculture.app/mk/cl/f/sh/1t6Af4OiGsDg0mA0xPWPZlY0HP96nP/Y=
+8RE7pX1K0pU
+{11} https://passculture.app/
+{12}
+https://inspire-orientation.org/etudiant?utm_source=3Dcnous&amp;utm_medium=
+=3Dpartenariats&amp;utm_campaign=3Declaireurs_general&amp;utm_content=3Dnew=
+sletter_cnous_janvier
+{13} https://www.lescrous.fr/
+{14}
+https://www.messervices.etudiant.gouv.fr/envole/page/?t=3Dmentions_legales#=
+InfosDonneesPersonnelles
+{15}https://pwlink.national.lescrous.fr/unsubscribe.php?p=3Daj00ODE1MjYzMzY=
+7az00NDtsPTQ0O209MzAyMjIwMzMyO289MzIwMjUzOTMyO3A9U3Vic2NyaWJlci5VbnN1YnNjcm=
+liZTtxPUNhbXBhaWduO2U9NTQ4ODY5MTg0O2g9
+{16} https://www.lescrous.fr/
+{17} https://www.etudiant.gouv.fr/fr
+
+
+--b1_ca362d75793c82339606d3d730a91ed7
+Content-Type: text/html; charset = "utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn:schemas-microso=
+ft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:office">
+ <head>
+  <!--[if gte mso 9]>
+  <xml>
+  <o:OfficeDocumentSettings>
+  <o:AllowPNG/>
+  <o:PixelsPerInch>96</o:PixelsPerInch>
+  </o:OfficeDocumentSettings>
+  </xml>
+  <![endif]-->
+  <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8" =
+/>
+  <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3D9; IE=3D8; IE=3D7; I=
+E=3DEDGE" />
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D=
+1.0" />
+  <meta name=3D"x-apple-disable-message-reformatting" />
+  <link href=3D"https://fonts.googleapis.com/css?family=3DRoboto:700|Roboto=
+:normal|Roboto:500|Roboto:300|Roboto+Condensed:700i|Roboto+Condensed:700|Ro=
+boto+Condensed:300|Montserrat:700" rel=3D"stylesheet"/>  <title>E-mail</tit=
+le>
+  <style>
+
+
+    #outlook a { padding:0; }
+    html { width: 100%; }
+    body { width:100%!important; -webkit-text-size-adjust:100%; -ms-text-si=
+ze-adjust:100%; -webkit-font-smoothing: antialiased; margin:0; padding:0; }
+    .ExternalClass { width:100%; display: block !important; }
+    .ExternalClass * { line-height: 100%; }
+    p {margin: 0px 0px !important; }
+    table td { border-collapse: collapse; }
+    table { border-collapse: collapse; border-spacing: 0px; mso-table-lspac=
+e:0pt; mso-table-rspace:0pt; }
+    @media only screen and (max-width: 599px)
+    {
+    .block { float:left !important; display:block !important; width: 100% !=
+important; height: auto !important; margin: 0 auto !important;box-sizing: b=
+order-box; } .p95 { width: 95% !important; height: auto !important; min-wid=
+th: 1px !important; }
+    .padding15 { padding: 15px !important; }
+    }
+    div[style*=3D"margin:16px 0"] {
+      margin: 0 !important;
+    }
+    img {
+      outline: none;
+      text-decoration: none;
+      -ms-interpolation-mode: bicubic;
+    }
+    a img {
+      border: none;
+    }
+    u + * img + div {
+      display: none;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+      mso-line-height-rule: exactly;
+    }
+    .appleLinks, .appleLinksWhite {
+      text-decoration: none !important;
+    }
+    a[x-apple-data-detectors] {
+      color: inherit !important;
+      text-decoration: none !important;
+      font-size: inherit !important;
+      font-family: inherit !important;
+      font-weight: inherit !important;
+      line-height: inherit !important;
+    }
+    sup {
+      font-size: 0.8em;
+      vertical-align: text-top;
+      line-height: 1;
+      height: 0;
+      mso-text-raise: 24%;
+    }
+  body{background-color:rgb(255, 255, 255);}#outlook a{padding-top:0px;padd=
+ing-right:0px;padding-bottom:0px;padding-left:0px;}html{width:100%;}body{te=
+xt-size-adjust:100%;-webkit-font-smoothing:antialiased;margin-top:0px;margi=
+n-right:0px;margin-bottom:0px;margin-left:0px;padding-top:0px;padding-right=
+:0px;padding-bottom:0px;padding-left:0px;width:100% !important;background-c=
+olor:rgb(255, 255, 255);}.ExternalClass *{line-height:100%;}p{margin-top:0p=
+x !important;margin-right:0px !important;margin-bottom:0px !important;margi=
+n-left:0px !important;}table td{border-collapse:collapse;}table{border-coll=
+apse:collapse;-webkit-border-horizontal-spacing:0px;-webkit-border-vertical=
+-spacing:0px;}div[style*=3D"margin:16px 0"]{margin-top:0px !important;margi=
+n-right:0px !important;margin-bottom:0px !important;margin-left:0px !import=
+ant;}img{outline-color:initial;outline-style:none;outline-width:initial;tex=
+t-decoration-line:none;text-decoration-thickness:initial;text-decoration-st=
+yle:initial;text-decoration-color:initial;}a img{border-top-width:initial;b=
+order-right-width:initial;border-bottom-width:initial;border-left-width:ini=
+tial;border-top-style:none;border-right-style:none;border-bottom-style:none=
+;border-left-style:none;border-top-color:initial;border-right-color:initial=
+;border-bottom-color:initial;border-left-color:initial;border-image-source:=
+initial;border-image-slice:initial;border-image-width:initial;border-image-=
+outset:initial;border-image-repeat:initial;}u + * img + div{display:none;}a=
+{color:inherit;text-decoration-line:none;text-decoration-thickness:initial;=
+text-decoration-style:initial;text-decoration-color:initial;}a[x-apple-data=
+-detectors]{color:inherit !important;text-decoration-line:none !important;t=
+ext-decoration-thickness:initial !important;text-decoration-style:initial !=
+important;text-decoration-color:initial !important;font-size:inherit !impor=
+tant;font-family:inherit !important;font-weight:inherit !important;line-hei=
+ght:inherit !important;}sup{font-size:0.8em;vertical-align:text-top;line-he=
+ight:1;height:0px;}ul{margin-top:5px !important;}div[style*=3D"margin:16px =
+0;margin-bottom:2px"]{margin-top:0px !important;margin-right:0px !important=
+;margin-bottom:0px !important;margin-left:0px !important;}@media only scree=
+n and (max-width: 599px){.block{box-sizing:border-box;float:left !important=
+;display:block !important;width:100% !important;height:auto !important;marg=
+in-top:0px !important;margin-right:auto !important;margin-bottom:0px !impor=
+tant;margin-left:auto !important;}.p95{width:95% !important;height:auto !im=
+portant;min-width:1px !important;}.padding15{padding-top:15px !important;pa=
+dding-right:15px !important;padding-bottom:15px !important;padding-left:15p=
+x !important;}}</style>
+ </head>
+ <body style=3D"margin: 0; padding: 0;background-color: rgb(255, 255, 255)"=
+>
+<table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"100%" heig=
+ht=3D"150" bgcolor=3D"rgb(255, 255, 255)" style=3D"mso-table-lspace: 0pt; m=
+so-table-rspace: 0pt; border-collapse: collapse; border-spacing: 0px; heigh=
+t: 150px; width: 100%; background-color: rgb(255, 255, 255); -webkit-border=
+-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px;"><tr><td wi=
+dth=3D"100%" style=3D"border-collapse: collapse; width: 100%; font-family: =
+Arial;"><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"60=
+0" height=3D"50" align=3D"center" class=3D"p95" style=3D"border-spacing: 0p=
+x; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse;=
+ -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0=
+px; height: 50px; width: 600px; margin: 0 auto; text-align: center; margin-=
+top: 0px; margin-right: auto; margin-bottom: 0px; margin-left: auto;"><tr><=
+td valign=3D"top" width=3D"100%" class=3D"block padding15" style=3D"border-=
+collapse: collapse; width: 100%; padding: 10px; font-family: Arial; color: =
+rgb(0, 0, 0); padding-top: 10px; padding-right: 10px; padding-bottom: 10px;=
+ padding-left: 10px;"><div>
+                  <div>
+                    <span style=3D"font-size: 12px;"><strong><a href=3D"htt=
+ps://pwlink.national.lescrous.fr/web_browser.php?p=3DYT00ODE1MjYzMzY7Yj00ND=
+tjPTQ0O2Q9MzAyMjIwMzMyO2U9NTQ4ODY5MTg0O2Y9MzIwMjUzOTMyO2g9" style=3D"text-d=
+ecoration: none; mso-line-height-rule: exactly; color: inherit; text-decora=
+tion-line: none; text-decoration-thickness: initial; text-decoration-style:=
+ initial; text-decoration-color: initial;">Voir version navigateur=EF=BB=
+=BF</a></strong></span>
+                  </div>
+                </div></td></tr></table><table cellpadding=3D"0" cellspacin=
+g=3D"0" border=3D"0" width=3D"600" height=3D"50" align=3D"center" class=3D"=
+p95" style=3D"border-collapse: collapse; border-spacing: 0px; mso-table-lsp=
+ace: 0pt; mso-table-rspace: 0pt; height: 50px; width: 600px; margin: 0 auto=
+; text-align: center; -webkit-border-horizontal-spacing: 0px; -webkit-borde=
+r-vertical-spacing: 0px; margin-top: 0px; margin-right: auto; margin-bottom=
+: 0px; margin-left: auto;"><tr><td valign=3D"top" width=3D"100%" class=3D"b=
+lock padding15" style=3D"border-collapse: collapse; width: 100%; padding: 1=
+0px; color: rgb(0, 0, 0); padding-top: 10px; padding-right: 10px; padding-b=
+ottom: 10px; padding-left: 10px; font-family: Arial;"><a href=3D"https://st=
+ats.iroquois.fr/track_link.php?p=3DYT00ODE1MjYzMzY7Yj00NDtjPTQ0O2Q9MzAyMjIw=
+MzMyO2U9NTQ4ODY5MTg0O2Y9MzIwMjUzOTMyO2c9NDQ7cj0yMDI4OTAyMDM2O2g9" target=3D=
+"_blank" style=3D"text-decoration: none; mso-line-height-rule: exactly; col=
+or: inherit; text-decoration-line: none; text-decoration-thickness: initial=
+; text-decoration-style: initial; text-decoration-color: initial; display: =
+inline-block;"><img src=3D"https://public.iroquois.fr/powow4/44c950bfc7778c=
+88d40539dccc898a1c/MicrosoftTeams-image__10_.png" alt=3D"" width=3D"580" st=
+yle=3D"border: none; border-top-width: initial; border-right-width: initial=
+; border-bottom-width: initial; border-left-width: initial; border-top-styl=
+e: none; border-right-style: none; border-bottom-style: none; border-left-s=
+tyle: none; border-top-color: initial; border-right-color: initial; border-=
+bottom-color: initial; border-left-color: initial; border-image-source: ini=
+tial; border-image-slice: initial; border-image-width: initial; border-imag=
+e-outset: initial; border-image-repeat: initial; outline: none; text-decora=
+tion: none; -ms-interpolation-mode: bicubic; color: black; display: inline-=
+block; max-width: 100%; outline-color: initial; outline-style: none; outlin=
+e-width: initial; text-decoration-line: none; text-decoration-thickness: in=
+itial; text-decoration-style: initial; text-decoration-color: initial; widt=
+h: 580px;"></a></td></tr></table><table cellpadding=3D"0" cellspacing=3D"0"=
+ border=3D"0" width=3D"600" height=3D"50" align=3D"center" class=3D"p95" st=
+yle=3D"border-spacing: 0px; mso-table-lspace: 0pt; mso-table-rspace: 0pt; b=
+order-collapse: collapse; -webkit-border-horizontal-spacing: 0px; -webkit-b=
+order-vertical-spacing: 0px; height: 50px; width: 600px; margin: 0 auto; te=
+xt-align: center; margin-top: 0px; margin-right: auto; margin-bottom: 0px; =
+margin-left: auto;"><tr><td valign=3D"top" width=3D"100%" class=3D"block pa=
+dding15" style=3D"border-collapse: collapse; width: 100%; padding: 10px; fo=
+nt-family: Arial; color: rgb(0, 0, 0); padding-top: 10px; padding-right: 10=
+px; padding-bottom: 10px; padding-left: 10px;"></td></tr></table><table cel=
+lpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"600" height=3D"50" a=
+lign=3D"center" class=3D"p95" style=3D"border-spacing: 0px; mso-table-lspac=
+e: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; -webkit-border-ho=
+rizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; height: 50px; =
+width: 600px; margin: 0 auto; text-align: center; margin-top: 0px; margin-r=
+ight: auto; margin-bottom: 0px; margin-left: auto;"><tr><td valign=3D"top" =
+width=3D"30%" class=3D"block padding15" style=3D"border-collapse: collapse;=
+ padding: 10px; font-family: Arial; color: rgb(0, 0, 0); padding-top: 10px;=
+ padding-right: 10px; padding-bottom: 10px; padding-left: 10px; width: 30%;=
+"><img src=3D"https://public.iroquois.fr/powow4/44c950bfc7778c88d40539dccc8=
+98a1c/lettre_internet/joba.png" alt=3D"" width=3D"160" style=3D"outline: no=
+ne; text-decoration: none; -ms-interpolation-mode: bicubic; outline-color: =
+initial; outline-style: none; outline-width: initial; text-decoration-line:=
+ none; text-decoration-thickness: initial; text-decoration-style: initial; =
+text-decoration-color: initial; color: black; display: inline-block; max-wi=
+dth: 100%; width: 160px;"></td><td valign=3D"top" width=3D"70%" class=3D"bl=
+ock padding15" style=3D"border-collapse: collapse; padding: 10px; font-fami=
+ly: Arial; color: rgb(0, 0, 0); padding-top: 10px; padding-right: 10px; pad=
+ding-bottom: 10px; padding-left: 10px; width: 70%;"><div><p style=3D"text-a=
+lign: left; margin: 0px 0px; margin-top: 0px; margin-right: 0px; margin-bot=
+tom: 0px; margin-left: 0px;"><span style=3D"font-size: 20px;"><strong>Besoi=
+n <span style=3D"color: #ff0000;">d=E2=80=99un job</span> ? RDV sur <span s=
+tyle=3D"color: #ff0000;">Jobaviz</span> !</strong></span></p><div style=3D"=
+text-align: justify;"><span style=3D"font-size: 11pt; line-height: 12px; fo=
+nt-family: WordVisiCarriageReturn_MSFontService, Arial, Arial_EmbeddedFont,=
+ Arial_MSFontService, sans-serif;"><br></span></div><div style=3D"text-alig=
+n: justify;"><span style=3D"font-size: 12px;">Les Crous mettent =C3=A0 votr=
+e disposition Jobaviz, un site de petites annonces de job compatibles avec =
+vos =C3=A9tudes. Vous avez la possibilit=C3=A9 de vous cr=C3=A9er des profi=
+ls de recherche, mais aussi de cr=C3=A9er un CV consultable par les employe=
+urs.</span></div><div style=3D"text-align: justify;"><span style=3D"font-si=
+ze: 12px;"><br></span></div><div style=3D"text-align: justify;"><span style=
+=3D"font-size: 12px;"><strong>=C3=89tape 1</strong> : Connectez-vous avec M=
+SE, puis personnalisez votre </span><span style=3D"font-size: 12px;">profil=
+. </span></div><div style=3D"text-align: justify;"><span style=3D"font-size=
+: 12px;"><strong>=C3=89tape 2</strong> : Consultez les annonces que Jobaviz=
+ a trouv=C3=A9es pour vous. </span></div><div style=3D"text-align: justify;=
+"><span style=3D"font-size: 12px;"><strong>=C3=89tape 3</strong> : Contacte=
+z l'employeur ou, si vous avez rempli votre CV, attendez qu'il vous contact=
+e.</span></div></div></td></tr></table><table cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" width=3D"600" height=3D"50" align=3D"center" class=3D"p=
+95" style=3D"border-spacing: 0px; mso-table-lspace: 0pt; mso-table-rspace: =
+0pt; border-collapse: collapse; -webkit-border-horizontal-spacing: 0px; -we=
+bkit-border-vertical-spacing: 0px; height: 50px; width: 600px; margin: 0 au=
+to; text-align: center; margin-top: 0px; margin-right: auto; margin-bottom:=
+ 0px; margin-left: auto;"><tr><td valign=3D"top" width=3D"25%" class=3D"blo=
+ck padding15" style=3D"border-collapse: collapse; width: 25%; padding: 10px=
+; font-family: Arial; color: rgb(0, 0, 0); padding-top: 10px; padding-right=
+: 10px; padding-bottom: 10px; padding-left: 10px;"><a href=3D"https://stats=
+.iroquois.fr/track_link.php?p=3DYT00ODE1MjYzMzY7Yj00NDtjPTQ0O2Q9MzAyMjIwMzM=
+yO2U9NTQ4ODY5MTg0O2Y9MzIwMjUzOTMyO2c9NDQ7cj0zMzY4MjYwMTYwO2g9" target=3D"_b=
+lank" style=3D"text-decoration: none; mso-line-height-rule: exactly; color:=
+ inherit; text-decoration-line: none; text-decoration-style: initial; text-=
+decoration-color: initial; text-decoration-thickness: initial; display: inl=
+ine-block;"><img src=3D"https://public.iroquois.fr/powow4/44c950bfc7778c88d=
+40539dccc898a1c/bouton/ensavoirplusbtn.png" alt=3D"" width=3D"150" style=3D=
+"outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; out=
+line-color: initial; outline-style: none; outline-width: initial; text-deco=
+ration-line: none; text-decoration-style: initial; text-decoration-color: i=
+nitial; text-decoration-thickness: initial; border: none; border-top-width:=
+ initial; border-top-style: none; border-top-color: initial; border-right-w=
+idth: initial; border-right-style: none; border-right-color: initial; borde=
+r-bottom-width: initial; border-bottom-style: none; border-bottom-color: in=
+itial; border-left-width: initial; border-left-style: none; border-left-col=
+or: initial; border-image-outset: initial; border-image-repeat: initial; bo=
+rder-image-slice: initial; border-image-source: initial; border-image-width=
+: initial; color: black; display: inline-block; max-width: 100%; width: 150=
+px;"></a></td></tr></table><table cellpadding=3D"0" cellspacing=3D"0" borde=
+r=3D"0" width=3D"600" height=3D"50" align=3D"center" class=3D"p95" style=3D=
+"border-spacing: 0px; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-=
+collapse: collapse; -webkit-border-horizontal-spacing: 0px; -webkit-border-=
+vertical-spacing: 0px; height: 50px; width: 600px; margin: 0 auto; text-ali=
+gn: center; margin-top: 0px; margin-right: auto; margin-bottom: 0px; margin=
+-left: auto;"><tr><td valign=3D"top" width=3D"100%" class=3D"block padding1=
+5" style=3D"border-collapse: collapse; width: 100%; padding: 10px; font-fam=
+ily: Arial; color: rgb(0, 0, 0); padding-top: 10px; padding-right: 10px; pa=
+dding-bottom: 10px; padding-left: 10px;"></td></tr></table><table cellpaddi=
+ng=3D"0" cellspacing=3D"0" border=3D"0" width=3D"600" height=3D"50" align=
+=3D"center" class=3D"p95" style=3D"border-spacing: 0px; mso-table-lspace: 0=
+pt; mso-table-rspace: 0pt; border-collapse: collapse; -webkit-border-horizo=
+ntal-spacing: 0px; -webkit-border-vertical-spacing: 0px; height: 50px; widt=
+h: 600px; margin: 0 auto; text-align: center; margin-top: 0px; margin-right=
+: auto; margin-bottom: 0px; margin-left: auto;"><tr><td valign=3D"top" widt=
+h=3D"30%" class=3D"block padding15" style=3D"border-collapse: collapse; pad=
+ding: 10px; font-family: Arial; color: rgb(0, 0, 0); padding-top: 10px; pad=
+ding-right: 10px; padding-bottom: 10px; padding-left: 10px; width: 30%;"><i=
+mg src=3D"https://public.iroquois.fr/powow4/44c950bfc7778c88d40539dccc898a1=
+c/lettre_internet/article2_Nl.jpg" alt=3D"" width=3D"160" style=3D"outline:=
+ none; text-decoration: none; -ms-interpolation-mode: bicubic; outline-colo=
+r: initial; outline-style: none; outline-width: initial; text-decoration-li=
+ne: none; text-decoration-thickness: initial; text-decoration-style: initia=
+l; text-decoration-color: initial; color: black; display: inline-block; max=
+-width: 100%; width: 160px;"></td><td valign=3D"top" width=3D"70%" class=3D=
+"block padding15" style=3D"border-collapse: collapse; padding: 10px; font-f=
+amily: Arial; color: rgb(0, 0, 0); padding-top: 10px; padding-right: 10px; =
+padding-bottom: 10px; padding-left: 10px; width: 70%;"><div><p style=3D"tex=
+t-align: left; margin: 0px 0px; margin-top: 0px; margin-right: 0px; margin-=
+bottom: 0px; margin-left: 0px;"><span style=3D"line-height: 19.425px; font-=
+size: 20px;"><strong>NQT aide =C3=A0 <span style=3D"color: #ff0000;">l=
+=E2=80=99insertion des jeunes</span> issus de quartiers prioritaires ou de =
+milieux d=C3=A9favoris=C3=A9s</strong></span></p><div style=3D"text-align: =
+left;"><span style=3D"font-size: 11pt; line-height: 12px; font-family: Word=
+VisiCarriageReturn_MSFontService, Arial, Arial_EmbeddedFont, Arial_MSFontSe=
+rvice, sans-serif;"><br></span></div><div style=3D"text-align: left;"><span=
+ style=3D"font-size: 12px;">Gr=C3=A2ce =C3=A0 plus de 1 000 partenaires eng=
+ag=C3=A9s, l'association NQT (Nos quartiers ont du talent) vous accompagnen=
+t dans votre recherche d=E2=80=99emploi, d=E2=80=99alternance, de stage ou =
+dans la cr=C3=A9ation de votre entreprise ! </span></div><div style=3D"text=
+-align: left;"><span style=3D"font-size: 12px;">Avec NQT, b=C3=A9n=C3=A9fic=
+iez : </span></div><ul style=3D"text-align: left; margin-top: 5px;"><li sty=
+le=3D"text-align: left;"><span style=3D"font-size: 12px;">d'un accompagneme=
+nt personnalis=C3=A9 par un cadre en activit=C3=A9 ; </span></li><li style=
+=3D"text-align: left;"><span style=3D"font-size: 12px;">des outils et servi=
+ces num=C3=A9riques pour d=C3=A9velopper vos comp=C3=A9tences et am=C3=
+=A9liorer vos candidatures ; </span></li><li style=3D"text-align: left;"><s=
+pan style=3D"font-size: 12px;">des ateliers participatifs. </span></li></ul=
+><div style=3D"text-align: left;"><span style=3D"font-size: 12px;">Si vous =
+avez moins de 31 ans, un bac+3 que vous =C3=AAtes =C3=A0 la recherche d=
+=E2=80=99un emploi, d=E2=80=99une alternance, d=E2=80=99un stage ou que vou=
+s souhaitez cr=C3=A9er votre entreprise, venez nous <strong>rejoindre gratu=
+itement</strong> !</span></div></div></td></tr></table><table cellpadding=
+=3D"0" cellspacing=3D"0" border=3D"0" width=3D"600" height=3D"50" align=3D"=
+center" class=3D"p95" style=3D"border-spacing: 0px; mso-table-lspace: 0pt; =
+mso-table-rspace: 0pt; border-collapse: collapse; -webkit-border-horizontal=
+-spacing: 0px; -webkit-border-vertical-spacing: 0px; height: 50px; width: 6=
+00px; margin: 0 auto; text-align: center; margin-top: 0px; margin-right: au=
+to; margin-bottom: 0px; margin-left: auto;"><tr><td valign=3D"top" width=3D=
+"25%" class=3D"block padding15" style=3D"border-collapse: collapse; width: =
+25%; padding: 10px; font-family: Arial; color: rgb(0, 0, 0); padding-top: 1=
+0px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px;"><a hre=
+f=3D"https://stats.iroquois.fr/track_link.php?p=3DYT00ODE1MjYzMzY7Yj00NDtjP=
+TQ0O2Q9MzAyMjIwMzMyO2U9NTQ4ODY5MTg0O2Y9MzIwMjUzOTMyO2c9NDQ7cj0zMzY4MzEwMzQ0=
+O2g9" target=3D"_blank" style=3D"text-decoration: none; mso-line-height-rul=
+e: exactly; color: inherit; text-decoration-line: none; text-decoration-sty=
+le: initial; text-decoration-color: initial; text-decoration-thickness: ini=
+tial; display: inline-block;"><img src=3D"https://public.iroquois.fr/powow4=
+/44c950bfc7778c88d40539dccc898a1c/bouton/ensavoirplusbtn.png" alt=3D"" widt=
+h=3D"143" height=3D"36" style=3D"outline: none; text-decoration: none; -ms-=
+interpolation-mode: bicubic; outline-color: initial; outline-style: none; o=
+utline-width: initial; text-decoration-line: none; text-decoration-style: i=
+nitial; text-decoration-color: initial; text-decoration-thickness: initial;=
+ border: none; border-top-width: initial; border-top-style: none; border-to=
+p-color: initial; border-right-width: initial; border-right-style: none; bo=
+rder-right-color: initial; border-bottom-width: initial; border-bottom-styl=
+e: none; border-bottom-color: initial; border-left-width: initial; border-l=
+eft-style: none; border-left-color: initial; border-image-outset: initial; =
+border-image-repeat: initial; border-image-slice: initial; border-image-sou=
+rce: initial; border-image-width: initial; color: black; display: inline-bl=
+ock; max-width: 100%; width: 143px; height: 36px;"></a></td></tr></table><t=
+able cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"600" height=
+=3D"50" align=3D"center" class=3D"p95" style=3D"border-spacing: 0px; mso-ta=
+ble-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; -webkit-=
+border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; heigh=
+t: 50px; width: 600px; margin: 0 auto; text-align: center; margin-top: 0px;=
+ margin-right: auto; margin-bottom: 0px; margin-left: auto;"><tr><td valign=
+=3D"top" width=3D"100%" class=3D"block padding15" style=3D"border-collapse:=
+ collapse; width: 100%; padding: 10px; font-family: Arial; color: rgb(0, 0,=
+ 0); padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-=
+left: 10px;"></td></tr></table><table cellpadding=3D"0" cellspacing=3D"0" b=
+order=3D"0" width=3D"600" height=3D"50" align=3D"center" class=3D"p95" styl=
+e=3D"border-spacing: 0px; mso-table-lspace: 0pt; mso-table-rspace: 0pt; bor=
+der-collapse: collapse; -webkit-border-horizontal-spacing: 0px; -webkit-bor=
+der-vertical-spacing: 0px; height: 50px; width: 600px; margin: 0 auto; text=
+-align: center; margin-top: 0px; margin-right: auto; margin-bottom: 0px; ma=
+rgin-left: auto;"><tr><td valign=3D"top" width=3D"30%" class=3D"block paddi=
+ng15" style=3D"border-collapse: collapse; padding: 10px; font-family: Arial=
+; color: rgb(0, 0, 0); padding-top: 10px; padding-right: 10px; padding-bott=
+om: 10px; padding-left: 10px; width: 30%;"><img src=3D"https://public.iroqu=
+ois.fr/powow4/44c950bfc7778c88d40539dccc898a1c/lettre_internet/Apec_stage_a=
+lternance_1er_emploi_v3.png" alt=3D"" width=3D"160" style=3D"outline: none;=
+ text-decoration: none; -ms-interpolation-mode: bicubic; outline-color: ini=
+tial; outline-style: none; outline-width: initial; text-decoration-line: no=
+ne; text-decoration-thickness: initial; text-decoration-style: initial; tex=
+t-decoration-color: initial; color: black; display: inline-block; max-width=
+: 100%; width: 160px;"></td><td valign=3D"top" width=3D"70%" class=3D"block=
+ padding15" style=3D"border-collapse: collapse; padding: 10px; font-family:=
+ Arial; color: rgb(0, 0, 0); padding-top: 10px; padding-right: 10px; paddin=
+g-bottom: 10px; padding-left: 10px; width: 70%;"><div><p style=3D"text-alig=
+n: left; margin: 0px 0px; margin-top: 0px; margin-right: 0px; margin-bottom=
+: 0px; margin-left: 0px;"><span style=3D"font-size: 20px;"><strong>Vous =
+=C3=AAtes =C3=A9tudiant en Master 1 ou Master 2, =C3=A0 la recherche <span =
+style=3D"color: #ff0000;">d=E2=80=99un stage</span>, d=E2=80=99une <span st=
+yle=3D"color: rgb(255, 0, 0);">alternance</span> ou <span style=3D"color: #=
+ff0000;">d=E2=80=99un emploi</span> ?&nbsp;</strong></span><span style=3D"t=
+ext-align: center; font-size: 20px;"><strong><span style=3D"color: #ff0000;=
+">L'APEC</span> vous accompagne !</strong></span></p><div style=3D"text-ali=
+gn: justify;"><span style=3D"font-size: 11pt; line-height: 12px; font-famil=
+y: WordVisiCarriageReturn_MSFontService, Arial, Arial_EmbeddedFont, Arial_M=
+SFontService, sans-serif;"><br></span></div><div style=3D"text-align: justi=
+fy;"><span style=3D"font-size: 12px;">Vous =C3=AAtes =C3=A9tudiant en Maste=
+r 1 ou Master 2, =C3=A0 la recherche d=E2=80=99un stage, d=E2=80=99une alte=
+rnance ou d=E2=80=99un emploi ? Quel que soit votre lieu de r=C3=A9sidence,=
+ les conseillers de l=E2=80=99Apec sont =C3=A0 vos c=C3=B4t=C3=A9s partout =
+en France pour donner un coup de pouce =C3=A0 votre projet professionnel ! =
+D=C3=A9couvrez tous les services et outils gratuits =C3=A0 votre dispositio=
+n pour trouver des offres, perfectionner vos candidatures et r=C3=A9ussir v=
+os entretiens de recrutement&nbsp;</span></div></div></td></tr></table><tab=
+le cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"600" height=3D=
+"50" align=3D"center" class=3D"p95" style=3D"border-spacing: 0px; mso-table=
+-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; -webkit-bor=
+der-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; height: =
+50px; width: 600px; margin: 0 auto; text-align: center; margin-top: 0px; ma=
+rgin-right: auto; margin-bottom: 0px; margin-left: auto;"><tr><td valign=3D=
+"top" width=3D"25%" class=3D"block padding15" style=3D"border-collapse: col=
+lapse; width: 25%; padding: 10px; font-family: Arial; color: rgb(0, 0, 0); =
+padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left:=
+ 10px;"><a href=3D"https://stats.iroquois.fr/track_link.php?p=3DYT00ODE1MjY=
+zMzY7Yj00NDtjPTQ0O2Q9MzAyMjIwMzMyO2U9NTQ4ODY5MTg0O2Y9MzIwMjUzOTMyO2c9NDQ7cj=
+0zMzY4MjYwMzY0O2g9" target=3D"_blank" style=3D"text-decoration: none; mso-l=
+ine-height-rule: exactly; color: inherit; text-decoration-line: none; text-=
+decoration-style: initial; text-decoration-color: initial; text-decoration-=
+thickness: initial; display: inline-block;"><img src=3D"https://public.iroq=
+uois.fr/powow4/44c950bfc7778c88d40539dccc898a1c/bouton/ensavoirplusbtn.png"=
+ alt=3D"" width=3D"150" style=3D"outline: none; text-decoration: none; -ms-=
+interpolation-mode: bicubic; outline-color: initial; outline-style: none; o=
+utline-width: initial; text-decoration-line: none; text-decoration-style: i=
+nitial; text-decoration-color: initial; text-decoration-thickness: initial;=
+ border: none; border-top-width: initial; border-top-style: none; border-to=
+p-color: initial; border-right-width: initial; border-right-style: none; bo=
+rder-right-color: initial; border-bottom-width: initial; border-bottom-styl=
+e: none; border-bottom-color: initial; border-left-width: initial; border-l=
+eft-style: none; border-left-color: initial; border-image-outset: initial; =
+border-image-repeat: initial; border-image-slice: initial; border-image-sou=
+rce: initial; border-image-width: initial; color: black; display: inline-bl=
+ock; max-width: 100%; width: 150px;"></a></td></tr></table><table cellpaddi=
+ng=3D"0" cellspacing=3D"0" border=3D"0" width=3D"600" height=3D"50" align=
+=3D"center" class=3D"p95" style=3D"border-spacing: 0px; mso-table-lspace: 0=
+pt; mso-table-rspace: 0pt; border-collapse: collapse; -webkit-border-horizo=
+ntal-spacing: 0px; -webkit-border-vertical-spacing: 0px; height: 50px; widt=
+h: 600px; margin: 0 auto; text-align: center; margin-top: 0px; margin-right=
+: auto; margin-bottom: 0px; margin-left: auto;"><tr><td valign=3D"top" widt=
+h=3D"100%" class=3D"block padding15" style=3D"border-collapse: collapse; wi=
+dth: 100%; padding: 10px; font-family: Arial; color: rgb(0, 0, 0); padding-=
+top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px;">=
+</td></tr></table><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" w=
+idth=3D"600" height=3D"50" align=3D"center" class=3D"p95" style=3D"border-s=
+pacing: 0px; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse:=
+ collapse; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-=
+spacing: 0px; height: 50px; width: 600px; margin: 0 auto; text-align: cente=
+r; margin-top: 0px; margin-right: auto; margin-bottom: 0px; margin-left: au=
+to;"><tr><td valign=3D"top" width=3D"30%" class=3D"block padding15" style=
+=3D"border-collapse: collapse; font-family: Arial; color: rgb(0, 0, 0); pad=
+ding-top: 10px; padding-right: 10px; padding-bottom: 0px; padding-left: 10p=
+x; width: 30%; padding: 10px 10px 0 10px;"><div>
+                  <a href=3D"https://stats.iroquois.fr/track_link.php?p=3DY=
+T00ODE1MjYzMzY7Yj00NDtjPTQ0O2Q9MzAyMjIwMzMyO2U9NTQ4ODY5MTg0O2Y9MzIwMjUzOTMy=
+O2c9NDQ7cj0xODExNjk3MTE2O2g9" target=3D"_blank" style=3D"text-decoration: n=
+one; mso-line-height-rule: exactly; color: inherit; text-decoration-line: n=
+one; text-decoration-thickness: initial; text-decoration-style: initial; te=
+xt-decoration-color: initial;"></a>
+                </div><img src=3D"https://public.iroquois.fr/powow4/44c950b=
+fc7778c88d40539dccc898a1c/lettre_internet/Vignette_Prepa_Talents-1080x1080-=
+bleu_lavande_ML_Blanche-2.png" alt=3D"" width=3D"160" style=3D"outline: non=
+e; text-decoration: none; -ms-interpolation-mode: bicubic; outline-color: i=
+nitial; outline-style: none; outline-width: initial; text-decoration-line: =
+none; text-decoration-thickness: initial; text-decoration-style: initial; t=
+ext-decoration-color: initial; color: black; display: inline-block; max-wid=
+th: 100%; width: 160px;"></td><td valign=3D"top" width=3D"70%" class=3D"blo=
+ck padding15" style=3D"border-collapse: collapse; font-family: Arial; color=
+: rgb(0, 0, 0); padding-top: 10px; padding-right: 10px; padding-bottom: 0px=
+; padding-left: 10px; width: 70%; padding: 10px 10px 0 10px;"><div><!--[if =
+gte mso 9]><xml>
+ <o:OfficeDocumentSettings>
+  <o:AllowPNG/>
+ </o:OfficeDocumentSettings>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:View>Normal</w:View>
+  <w:Zoom>0</w:Zoom>
+  <w:TrackMoves/>
+  <w:TrackFormatting/>
+  <w:HyphenationZone>21</w:HyphenationZone>
+  <w:PunctuationKerning/>
+  <w:ValidateAgainstSchemas/>
+  <w:SaveIfXMLInvalid>false</w:SaveIfXMLInvalid>
+  <w:IgnoreMixedContent>false</w:IgnoreMixedContent>
+  <w:AlwaysShowPlaceholderText>false</w:AlwaysShowPlaceholderText>
+  <w:DoNotPromoteQF/>
+  <w:LidThemeOther>FR</w:LidThemeOther>
+  <w:LidThemeAsian>X-NONE</w:LidThemeAsian>
+  <w:LidThemeComplexScript>X-NONE</w:LidThemeComplexScript>
+  <w:Compatibility>
+   <w:BreakWrappedTables/>
+   <w:SnapToGridInCell/>
+   <w:WrapTextWithPunct/>
+   <w:UseAsianBreakRules/>
+   <w:DontGrowAutofit/>
+   <w:SplitPgBreakAndParaMark/>
+   <w:EnableOpenTypeKerning/>
+   <w:DontFlipMirrorIndents/>
+   <w:OverrideTableStyleHps/>
+  </w:Compatibility>
+  <m:mathPr>
+   <m:mathFont m:val=3D"Cambria Math"/>
+   <m:brkBin m:val=3D"before"/>
+   <m:brkBinSub m:val=3D"&#45;-"/>
+   <m:smallFrac m:val=3D"off"/>
+   <m:dispDef/>
+   <m:lMargin m:val=3D"0"/>
+   <m:rMargin m:val=3D"0"/>
+   <m:defJc m:val=3D"centerGroup"/>
+   <m:wrapIndent m:val=3D"1440"/>
+   <m:intLim m:val=3D"subSup"/>
+   <m:naryLim m:val=3D"undOvr"/>
+  </m:mathPr></w:WordDocument>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:LatentStyles DefLockedState=3D"false" DefUnhideWhenUsed=3D"false"
+  DefSemiHidden=3D"false" DefQFormat=3D"false" DefPriority=3D"99"
+  LatentStyleCount=3D"371">
+  <w:LsdException Locked=3D"false" Priority=3D"0" QFormat=3D"true" Name=3D"=
+Normal"/>
+  <w:LsdException Locked=3D"false" Priority=3D"9" QFormat=3D"true" Name=3D"=
+heading 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"9" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" QFormat=3D"true" Name=3D"heading 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"9" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" QFormat=3D"true" Name=3D"heading 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"9" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" QFormat=3D"true" Name=3D"heading 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"9" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" QFormat=3D"true" Name=3D"heading 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"9" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" QFormat=3D"true" Name=3D"heading 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"9" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" QFormat=3D"true" Name=3D"heading 7"/>
+  <w:LsdException Locked=3D"false" Priority=3D"9" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" QFormat=3D"true" Name=3D"heading 8"/>
+  <w:LsdException Locked=3D"false" Priority=3D"9" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" QFormat=3D"true" Name=3D"heading 9"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"index 1"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"index 2"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"index 3"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"index 4"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"index 5"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"index 6"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"index 7"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"index 8"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"index 9"/>
+  <w:LsdException Locked=3D"false" Priority=3D"39" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" Name=3D"toc 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"39" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" Name=3D"toc 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"39" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" Name=3D"toc 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"39" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" Name=3D"toc 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"39" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" Name=3D"toc 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"39" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" Name=3D"toc 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"39" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" Name=3D"toc 7"/>
+  <w:LsdException Locked=3D"false" Priority=3D"39" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" Name=3D"toc 8"/>
+  <w:LsdException Locked=3D"false" Priority=3D"39" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" Name=3D"toc 9"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Normal Indent"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"footnote text"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"annotation text"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"header"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"footer"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"index heading"/>
+  <w:LsdException Locked=3D"false" Priority=3D"35" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" QFormat=3D"true" Name=3D"caption"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"table of figures"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"envelope address"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"envelope return"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"footnote reference"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"annotation reference"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"line number"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"page number"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"endnote reference"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"endnote text"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"table of authorities"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"macro"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"toa heading"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List Bullet"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List Number"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List 2"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List 3"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List 4"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List 5"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List Bullet 2"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List Bullet 3"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List Bullet 4"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List Bullet 5"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List Number 2"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List Number 3"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List Number 4"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List Number 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"10" QFormat=3D"true" Name=3D=
+"Title"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Closing"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Signature"/>
+  <w:LsdException Locked=3D"false" Priority=3D"1" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" Name=3D"Default Paragraph Font"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Body Text"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Body Text Indent"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List Continue"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List Continue 2"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List Continue 3"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List Continue 4"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"List Continue 5"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Message Header"/>
+  <w:LsdException Locked=3D"false" Priority=3D"11" QFormat=3D"true" Name=3D=
+"Subtitle"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Salutation"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Date"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Body Text First Indent"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Body Text First Indent 2"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Note Heading"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Body Text 2"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Body Text 3"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Body Text Indent 2"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Body Text Indent 3"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Block Text"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Hyperlink"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"FollowedHyperlink"/>
+  <w:LsdException Locked=3D"false" Priority=3D"22" QFormat=3D"true" Name=3D=
+"Strong"/>
+  <w:LsdException Locked=3D"false" Priority=3D"20" QFormat=3D"true" Name=3D=
+"Emphasis"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Document Map"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Plain Text"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"E-mail Signature"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"HTML Top of Form"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"HTML Bottom of Form"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Normal (Web)"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"HTML Acronym"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"HTML Address"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"HTML Cite"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"HTML Code"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"HTML Definition"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"HTML Keyboard"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"HTML Preformatted"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"HTML Sample"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"HTML Typewriter"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"HTML Variable"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Normal Table"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"annotation subject"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"No List"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Outline List 1"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Outline List 2"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Outline List 3"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Simple 1"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Simple 2"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Simple 3"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Classic 1"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Classic 2"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Classic 3"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Classic 4"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Colorful 1"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Colorful 2"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Colorful 3"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Columns 1"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Columns 2"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Columns 3"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Columns 4"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Columns 5"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Grid 1"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Grid 2"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Grid 3"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Grid 4"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Grid 5"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Grid 6"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Grid 7"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Grid 8"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table List 1"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table List 2"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table List 3"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table List 4"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table List 5"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table List 6"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table List 7"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table List 8"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table 3D effects 1"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table 3D effects 2"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table 3D effects 3"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Contemporary"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Elegant"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Professional"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Subtle 1"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Subtle 2"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Web 1"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Web 2"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Web 3"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Balloon Text"/>
+  <w:LsdException Locked=3D"false" Priority=3D"39" Name=3D"Table Grid"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" UnhideWhenUsed=3D"tr=
+ue"
+   Name=3D"Table Theme"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" Name=3D"Placeholder =
+Text"/>
+  <w:LsdException Locked=3D"false" Priority=3D"1" QFormat=3D"true" Name=3D"=
+No Spacing"/>
+  <w:LsdException Locked=3D"false" Priority=3D"60" Name=3D"Light Shading"/>
+  <w:LsdException Locked=3D"false" Priority=3D"61" Name=3D"Light List"/>
+  <w:LsdException Locked=3D"false" Priority=3D"62" Name=3D"Light Grid"/>
+  <w:LsdException Locked=3D"false" Priority=3D"63" Name=3D"Medium Shading 1=
+"/>
+  <w:LsdException Locked=3D"false" Priority=3D"64" Name=3D"Medium Shading 2=
+"/>
+  <w:LsdException Locked=3D"false" Priority=3D"65" Name=3D"Medium List 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"66" Name=3D"Medium List 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"67" Name=3D"Medium Grid 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"68" Name=3D"Medium Grid 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"69" Name=3D"Medium Grid 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"70" Name=3D"Dark List"/>
+  <w:LsdException Locked=3D"false" Priority=3D"71" Name=3D"Colorful Shading=
+"/>
+  <w:LsdException Locked=3D"false" Priority=3D"72" Name=3D"Colorful List"/>
+  <w:LsdException Locked=3D"false" Priority=3D"73" Name=3D"Colorful Grid"/>
+  <w:LsdException Locked=3D"false" Priority=3D"60" Name=3D"Light Shading Ac=
+cent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"61" Name=3D"Light List Accen=
+t 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"62" Name=3D"Light Grid Accen=
+t 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"63" Name=3D"Medium Shading 1=
+ Accent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"64" Name=3D"Medium Shading 2=
+ Accent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"65" Name=3D"Medium List 1 Ac=
+cent 1"/>
+  <w:LsdException Locked=3D"false" SemiHidden=3D"true" Name=3D"Revision"/>
+  <w:LsdException Locked=3D"false" Priority=3D"34" QFormat=3D"true"
+   Name=3D"List Paragraph"/>
+  <w:LsdException Locked=3D"false" Priority=3D"29" QFormat=3D"true" Name=3D=
+"Quote"/>
+  <w:LsdException Locked=3D"false" Priority=3D"30" QFormat=3D"true"
+   Name=3D"Intense Quote"/>
+  <w:LsdException Locked=3D"false" Priority=3D"66" Name=3D"Medium List 2 Ac=
+cent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"67" Name=3D"Medium Grid 1 Ac=
+cent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"68" Name=3D"Medium Grid 2 Ac=
+cent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"69" Name=3D"Medium Grid 3 Ac=
+cent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"70" Name=3D"Dark List Accent=
+ 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"71" Name=3D"Colorful Shading=
+ Accent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"72" Name=3D"Colorful List Ac=
+cent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"73" Name=3D"Colorful Grid Ac=
+cent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"60" Name=3D"Light Shading Ac=
+cent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"61" Name=3D"Light List Accen=
+t 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"62" Name=3D"Light Grid Accen=
+t 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"63" Name=3D"Medium Shading 1=
+ Accent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"64" Name=3D"Medium Shading 2=
+ Accent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"65" Name=3D"Medium List 1 Ac=
+cent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"66" Name=3D"Medium List 2 Ac=
+cent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"67" Name=3D"Medium Grid 1 Ac=
+cent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"68" Name=3D"Medium Grid 2 Ac=
+cent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"69" Name=3D"Medium Grid 3 Ac=
+cent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"70" Name=3D"Dark List Accent=
+ 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"71" Name=3D"Colorful Shading=
+ Accent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"72" Name=3D"Colorful List Ac=
+cent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"73" Name=3D"Colorful Grid Ac=
+cent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"60" Name=3D"Light Shading Ac=
+cent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"61" Name=3D"Light List Accen=
+t 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"62" Name=3D"Light Grid Accen=
+t 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"63" Name=3D"Medium Shading 1=
+ Accent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"64" Name=3D"Medium Shading 2=
+ Accent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"65" Name=3D"Medium List 1 Ac=
+cent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"66" Name=3D"Medium List 2 Ac=
+cent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"67" Name=3D"Medium Grid 1 Ac=
+cent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"68" Name=3D"Medium Grid 2 Ac=
+cent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"69" Name=3D"Medium Grid 3 Ac=
+cent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"70" Name=3D"Dark List Accent=
+ 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"71" Name=3D"Colorful Shading=
+ Accent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"72" Name=3D"Colorful List Ac=
+cent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"73" Name=3D"Colorful Grid Ac=
+cent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"60" Name=3D"Light Shading Ac=
+cent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"61" Name=3D"Light List Accen=
+t 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"62" Name=3D"Light Grid Accen=
+t 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"63" Name=3D"Medium Shading 1=
+ Accent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"64" Name=3D"Medium Shading 2=
+ Accent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"65" Name=3D"Medium List 1 Ac=
+cent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"66" Name=3D"Medium List 2 Ac=
+cent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"67" Name=3D"Medium Grid 1 Ac=
+cent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"68" Name=3D"Medium Grid 2 Ac=
+cent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"69" Name=3D"Medium Grid 3 Ac=
+cent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"70" Name=3D"Dark List Accent=
+ 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"71" Name=3D"Colorful Shading=
+ Accent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"72" Name=3D"Colorful List Ac=
+cent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"73" Name=3D"Colorful Grid Ac=
+cent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"60" Name=3D"Light Shading Ac=
+cent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"61" Name=3D"Light List Accen=
+t 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"62" Name=3D"Light Grid Accen=
+t 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"63" Name=3D"Medium Shading 1=
+ Accent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"64" Name=3D"Medium Shading 2=
+ Accent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"65" Name=3D"Medium List 1 Ac=
+cent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"66" Name=3D"Medium List 2 Ac=
+cent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"67" Name=3D"Medium Grid 1 Ac=
+cent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"68" Name=3D"Medium Grid 2 Ac=
+cent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"69" Name=3D"Medium Grid 3 Ac=
+cent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"70" Name=3D"Dark List Accent=
+ 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"71" Name=3D"Colorful Shading=
+ Accent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"72" Name=3D"Colorful List Ac=
+cent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"73" Name=3D"Colorful Grid Ac=
+cent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"60" Name=3D"Light Shading Ac=
+cent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"61" Name=3D"Light List Accen=
+t 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"62" Name=3D"Light Grid Accen=
+t 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"63" Name=3D"Medium Shading 1=
+ Accent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"64" Name=3D"Medium Shading 2=
+ Accent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"65" Name=3D"Medium List 1 Ac=
+cent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"66" Name=3D"Medium List 2 Ac=
+cent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"67" Name=3D"Medium Grid 1 Ac=
+cent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"68" Name=3D"Medium Grid 2 Ac=
+cent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"69" Name=3D"Medium Grid 3 Ac=
+cent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"70" Name=3D"Dark List Accent=
+ 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"71" Name=3D"Colorful Shading=
+ Accent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"72" Name=3D"Colorful List Ac=
+cent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"73" Name=3D"Colorful Grid Ac=
+cent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"19" QFormat=3D"true"
+   Name=3D"Subtle Emphasis"/>
+  <w:LsdException Locked=3D"false" Priority=3D"21" QFormat=3D"true"
+   Name=3D"Intense Emphasis"/>
+  <w:LsdException Locked=3D"false" Priority=3D"31" QFormat=3D"true"
+   Name=3D"Subtle Reference"/>
+  <w:LsdException Locked=3D"false" Priority=3D"32" QFormat=3D"true"
+   Name=3D"Intense Reference"/>
+  <w:LsdException Locked=3D"false" Priority=3D"33" QFormat=3D"true" Name=3D=
+"Book Title"/>
+  <w:LsdException Locked=3D"false" Priority=3D"37" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" Name=3D"Bibliography"/>
+  <w:LsdException Locked=3D"false" Priority=3D"39" SemiHidden=3D"true"
+   UnhideWhenUsed=3D"true" QFormat=3D"true" Name=3D"TOC Heading"/>
+  <w:LsdException Locked=3D"false" Priority=3D"41" Name=3D"Plain Table 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"42" Name=3D"Plain Table 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"43" Name=3D"Plain Table 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"44" Name=3D"Plain Table 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"45" Name=3D"Plain Table 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"40" Name=3D"Grid Table Light=
+"/>
+  <w:LsdException Locked=3D"false" Priority=3D"46" Name=3D"Grid Table 1 Lig=
+ht"/>
+  <w:LsdException Locked=3D"false" Priority=3D"47" Name=3D"Grid Table 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"48" Name=3D"Grid Table 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"49" Name=3D"Grid Table 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"50" Name=3D"Grid Table 5 Dar=
+k"/>
+  <w:LsdException Locked=3D"false" Priority=3D"51" Name=3D"Grid Table 6 Col=
+orful"/>
+  <w:LsdException Locked=3D"false" Priority=3D"52" Name=3D"Grid Table 7 Col=
+orful"/>
+  <w:LsdException Locked=3D"false" Priority=3D"46"
+   Name=3D"Grid Table 1 Light Accent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"47" Name=3D"Grid Table 2 Acc=
+ent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"48" Name=3D"Grid Table 3 Acc=
+ent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"49" Name=3D"Grid Table 4 Acc=
+ent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"50" Name=3D"Grid Table 5 Dar=
+k Accent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"51"
+   Name=3D"Grid Table 6 Colorful Accent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"52"
+   Name=3D"Grid Table 7 Colorful Accent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"46"
+   Name=3D"Grid Table 1 Light Accent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"47" Name=3D"Grid Table 2 Acc=
+ent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"48" Name=3D"Grid Table 3 Acc=
+ent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"49" Name=3D"Grid Table 4 Acc=
+ent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"50" Name=3D"Grid Table 5 Dar=
+k Accent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"51"
+   Name=3D"Grid Table 6 Colorful Accent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"52"
+   Name=3D"Grid Table 7 Colorful Accent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"46"
+   Name=3D"Grid Table 1 Light Accent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"47" Name=3D"Grid Table 2 Acc=
+ent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"48" Name=3D"Grid Table 3 Acc=
+ent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"49" Name=3D"Grid Table 4 Acc=
+ent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"50" Name=3D"Grid Table 5 Dar=
+k Accent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"51"
+   Name=3D"Grid Table 6 Colorful Accent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"52"
+   Name=3D"Grid Table 7 Colorful Accent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"46"
+   Name=3D"Grid Table 1 Light Accent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"47" Name=3D"Grid Table 2 Acc=
+ent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"48" Name=3D"Grid Table 3 Acc=
+ent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"49" Name=3D"Grid Table 4 Acc=
+ent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"50" Name=3D"Grid Table 5 Dar=
+k Accent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"51"
+   Name=3D"Grid Table 6 Colorful Accent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"52"
+   Name=3D"Grid Table 7 Colorful Accent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"46"
+   Name=3D"Grid Table 1 Light Accent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"47" Name=3D"Grid Table 2 Acc=
+ent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"48" Name=3D"Grid Table 3 Acc=
+ent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"49" Name=3D"Grid Table 4 Acc=
+ent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"50" Name=3D"Grid Table 5 Dar=
+k Accent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"51"
+   Name=3D"Grid Table 6 Colorful Accent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"52"
+   Name=3D"Grid Table 7 Colorful Accent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"46"
+   Name=3D"Grid Table 1 Light Accent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"47" Name=3D"Grid Table 2 Acc=
+ent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"48" Name=3D"Grid Table 3 Acc=
+ent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"49" Name=3D"Grid Table 4 Acc=
+ent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"50" Name=3D"Grid Table 5 Dar=
+k Accent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"51"
+   Name=3D"Grid Table 6 Colorful Accent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"52"
+   Name=3D"Grid Table 7 Colorful Accent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"46" Name=3D"List Table 1 Lig=
+ht"/>
+  <w:LsdException Locked=3D"false" Priority=3D"47" Name=3D"List Table 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"48" Name=3D"List Table 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"49" Name=3D"List Table 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"50" Name=3D"List Table 5 Dar=
+k"/>
+  <w:LsdException Locked=3D"false" Priority=3D"51" Name=3D"List Table 6 Col=
+orful"/>
+  <w:LsdException Locked=3D"false" Priority=3D"52" Name=3D"List Table 7 Col=
+orful"/>
+  <w:LsdException Locked=3D"false" Priority=3D"46"
+   Name=3D"List Table 1 Light Accent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"47" Name=3D"List Table 2 Acc=
+ent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"48" Name=3D"List Table 3 Acc=
+ent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"49" Name=3D"List Table 4 Acc=
+ent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"50" Name=3D"List Table 5 Dar=
+k Accent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"51"
+   Name=3D"List Table 6 Colorful Accent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"52"
+   Name=3D"List Table 7 Colorful Accent 1"/>
+  <w:LsdException Locked=3D"false" Priority=3D"46"
+   Name=3D"List Table 1 Light Accent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"47" Name=3D"List Table 2 Acc=
+ent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"48" Name=3D"List Table 3 Acc=
+ent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"49" Name=3D"List Table 4 Acc=
+ent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"50" Name=3D"List Table 5 Dar=
+k Accent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"51"
+   Name=3D"List Table 6 Colorful Accent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"52"
+   Name=3D"List Table 7 Colorful Accent 2"/>
+  <w:LsdException Locked=3D"false" Priority=3D"46"
+   Name=3D"List Table 1 Light Accent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"47" Name=3D"List Table 2 Acc=
+ent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"48" Name=3D"List Table 3 Acc=
+ent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"49" Name=3D"List Table 4 Acc=
+ent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"50" Name=3D"List Table 5 Dar=
+k Accent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"51"
+   Name=3D"List Table 6 Colorful Accent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"52"
+   Name=3D"List Table 7 Colorful Accent 3"/>
+  <w:LsdException Locked=3D"false" Priority=3D"46"
+   Name=3D"List Table 1 Light Accent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"47" Name=3D"List Table 2 Acc=
+ent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"48" Name=3D"List Table 3 Acc=
+ent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"49" Name=3D"List Table 4 Acc=
+ent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"50" Name=3D"List Table 5 Dar=
+k Accent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"51"
+   Name=3D"List Table 6 Colorful Accent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"52"
+   Name=3D"List Table 7 Colorful Accent 4"/>
+  <w:LsdException Locked=3D"false" Priority=3D"46"
+   Name=3D"List Table 1 Light Accent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"47" Name=3D"List Table 2 Acc=
+ent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"48" Name=3D"List Table 3 Acc=
+ent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"49" Name=3D"List Table 4 Acc=
+ent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"50" Name=3D"List Table 5 Dar=
+k Accent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"51"
+   Name=3D"List Table 6 Colorful Accent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"52"
+   Name=3D"List Table 7 Colorful Accent 5"/>
+  <w:LsdException Locked=3D"false" Priority=3D"46"
+   Name=3D"List Table 1 Light Accent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"47" Name=3D"List Table 2 Acc=
+ent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"48" Name=3D"List Table 3 Acc=
+ent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"49" Name=3D"List Table 4 Acc=
+ent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"50" Name=3D"List Table 5 Dar=
+k Accent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"51"
+   Name=3D"List Table 6 Colorful Accent 6"/>
+  <w:LsdException Locked=3D"false" Priority=3D"52"
+   Name=3D"List Table 7 Colorful Accent 6"/>
+ </w:LatentStyles>
+</xml><![endif]--><!--[if gte mso 10]>
+<style>
+
+
+    #outlook a { padding:0; }
+    html { width: 100%; }
+    body { width:100%!important; -webkit-text-size-adjust:100%; -ms-text-si=
+ze-adjust:100%; -webkit-font-smoothing: antialiased; margin:0; padding:0; }
+    .ExternalClass { width:100%; display: block !important; }
+    .ExternalClass * { line-height: 100%; }
+    p {margin: 0px 0px !important; }
+    table td { border-collapse: collapse; }
+    table { border-collapse: collapse; border-spacing: 0px; mso-table-lspac=
+e:0pt; mso-table-rspace:0pt; }
+    @media only screen and (max-width: 599px)
+    {
+    .block { float:left !important; display:block !important; width: 100% !=
+important; height: auto !important; margin: 0 auto !important;box-sizing: b=
+order-box; } .p95 { width: 95% !important; height: auto !important; min-wid=
+th: 1px !important; }
+    .padding15 { padding: 15px !important; }
+    }
+    div[style*=3D"margin:16px 0"] {
+      margin: 0 !important;
+    }
+    img {
+      outline: none;
+      text-decoration: none;
+      -ms-interpolation-mode: bicubic;
+    }
+    a img {
+      border: none;
+    }
+    u + * img + div {
+      display: none;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+      mso-line-height-rule: exactly;
+    }
+    .appleLinks, .appleLinksWhite {
+      text-decoration: none !important;
+    }
+    a[x-apple-data-detectors] {
+      color: inherit !important;
+      text-decoration: none !important;
+      font-size: inherit !important;
+      font-family: inherit !important;
+      font-weight: inherit !important;
+      line-height: inherit !important;
+    }
+    sup {
+      font-size: 0.8em;
+      vertical-align: text-top;
+      line-height: 1;
+      height: 0;
+      mso-text-raise: 24%;
+    }
+  body{background-color:rgb(255, 255, 255);}#outlook a{padding-top:0px;padd=
+ing-right:0px;padding-bottom:0px;padding-left:0px;}html{width:100%;}body{te=
+xt-size-adjust:100%;-webkit-font-smoothing:antialiased;margin-top:0px;margi=
+n-right:0px;margin-bottom:0px;margin-left:0px;padding-top:0px;padding-right=
+:0px;padding-bottom:0px;padding-left:0px;width:100% !important;background-c=
+olor:rgb(255, 255, 255);}.ExternalClass *{line-height:100%;}p{margin-top:0p=
+x !important;margin-right:0px !important;margin-bottom:0px !important;margi=
+n-left:0px !important;}table td{border-collapse:collapse;}table{border-coll=
+apse:collapse;-webkit-border-horizontal-spacing:0px;-webkit-border-vertical=
+-spacing:0px;}div[style*=3D"margin:16px 0"]{margin-top:0px !important;margi=
+n-right:0px !important;margin-bottom:0px !important;margin-left:0px !import=
+ant;}img{outline-color:initial;outline-style:none;outline-width:initial;tex=
+t-decoration-line:none;text-decoration-thickness:initial;text-decoration-st=
+yle:initial;text-decoration-color:initial;}a img{border-top-width:initial;b=
+order-right-width:initial;border-bottom-width:initial;border-left-width:ini=
+tial;border-top-style:none;border-right-style:none;border-bottom-style:none=
+;border-left-style:none;border-top-color:initial;border-right-color:initial=
+;border-bottom-color:initial;border-left-color:initial;border-image-source:=
+initial;border-image-slice:initial;border-image-width:initial;border-image-=
+outset:initial;border-image-repeat:initial;}u + * img + div{display:none;}a=
+{color:inherit;text-decoration-line:none;text-decoration-thickness:initial;=
+text-decoration-style:initial;text-decoration-color:initial;}a[x-apple-data=
+-detectors]{color:inherit !important;text-decoration-line:none !important;t=
+ext-decoration-thickness:initial !important;text-decoration-style:initial !=
+important;text-decoration-color:initial !important;font-size:inherit !impor=
+tant;font-family:inherit !important;font-weight:inherit !important;line-hei=
+ght:inherit !important;}sup{font-size:0.8em;vertical-align:text-top;line-he=
+ight:1;height:0px;}ul{margin-top:5px !important;}div[style*=3D"margin:16px =
+0;margin-bottom:2px"]{margin-top:0px !important;margin-right:0px !important=
+;margin-bottom:0px !important;margin-left:0px !important;}@media only scree=
+n and (max-width: 599px){.block{box-sizing:border-box;float:left !important=
+;display:block !important;width:100% !important;height:auto !important;marg=
+in-top:0px !important;margin-right:auto !important;margin-bottom:0px !impor=
+tant;margin-left:auto !important;}.p95{width:95% !important;height:auto !im=
+portant;min-width:1px !important;}.padding15{padding-top:15px !important;pa=
+dding-right:15px !important;padding-bottom:15px !important;padding-left:15p=
+x !important;}}</style>
+<![endif]--><p data-pm-slice=3D"1 1 []" style=3D"text-align: justify; margi=
+n: 0px 0px; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-=
+left: 0px;"><strong><span style=3D"font-size: 20px;"><span style=3D"color: =
+rgb(255, 0, 0);">Etudiant boursier</span>, vous =C3=AAtes attir=C3=A9 par l=
+a fonction publique d=E2=80=99=C3=89tat ou territoriale ?</span></strong><s=
+trong><span style=3D"font-size: 20px;"></span></strong></p><p data-pm-slice=
+=3D"1 1 []" style=3D"text-align: justify; margin: 0px 0px; margin-top: 0px;=
+ margin-right: 0px; margin-bottom: 0px; margin-left: 0px;"><strong><span st=
+yle=3D"font-size: 20px;"><br></span></strong></p><p data-pm-slice=3D"1 1 []=
+" style=3D"text-align: justify; margin: 0px 0px; margin-top: 0px; margin-ri=
+ght: 0px; margin-bottom: 0px; margin-left: 0px;"><strong><span style=3D"fon=
+t-size: 20px;"><span style=3D"font-size: 12px; color: rgb(0, 0, 0);">Vous s=
+ouhaitez maximiser vos chances de r=C3=A9ussir les concours de l=E2=80=
+=99encadrement sup=C3=A9rieur de la fonction publique ?</span></span></stro=
+ng><span style=3D"font-size: 12px;"></span></p><p data-pm-slice=3D"1 1 []" =
+style=3D"text-align: justify; margin: 0px 0px; margin-top: 0px; margin-righ=
+t: 0px; margin-bottom: 0px; margin-left: 0px;"><span style=3D"font-size: 12=
+px;">Le plan Talents du service public permet notamment aux =C3=A9tudiants =
+boursiers d=E2=80=99int=C3=A9grer l=E2=80=99une des 100 Pr=C3=A9pas Talents=
+ en France m=C3=A9tropolitaine et en Outre-mer. Une ambition commune : r=
+=C3=A9ussir les concours de la fonction publique et servir l=E2=80=99int=
+=C3=A9r=C3=AAt g=C3=A9n=C3=A9ral.</span></p></div></td></tr></table><table =
+cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"600" height=3D"50=
+" align=3D"center" class=3D"p95" style=3D"border-spacing: 0px; mso-table-ls=
+pace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; -webkit-border=
+-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; height: 50p=
+x; width: 600px; margin: 0 auto; text-align: center; margin-top: 0px; margi=
+n-right: auto; margin-bottom: 0px; margin-left: auto;"><tr><td valign=3D"to=
+p" width=3D"100%" class=3D"block padding15" style=3D"border-collapse: colla=
+pse; width: 100%; padding: 10px; font-family: Arial; color: rgb(0, 0, 0); p=
+adding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: =
+10px;"><div><p data-pm-slice=3D"1 1 []" style=3D"text-align: left; margin: =
+0px 0px; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-lef=
+t: 0px;"><span style=3D"font-size: 12px;">L=E2=80=99Institut National du Se=
+rvice Public (INSP) et l=E2=80=99Institut National des =C3=89tudes Territor=
+iales (INET) vous invitent =C3=A0 un webinaire d'information pour tout savo=
+ir sur leurs classes "Pr=C3=A9pas Talents" de Nantes, Paris et Strasbourg.<=
+/span></p><p data-pm-slice=3D"1 1 []" style=3D"text-align: left; margin: 0p=
+x 0px; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left:=
+ 0px;"><span style=3D"font-size: 12px;">Rendez-vous le 31 janvier 2025 de 1=
+8h00 =C3=A0 20h00 ! </span></p><p data-pm-slice=3D"1 1 []" style=3D"text-al=
+ign: left; margin: 0px 0px; margin-top: 0px; margin-right: 0px; margin-bott=
+om: 0px; margin-left: 0px;"><span style=3D"font-size: 12px;"><br></span></p=
+><p data-pm-slice=3D"1 1 []" style=3D"text-align: left; margin: 0px 0px; ma=
+rgin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px;"><s=
+pan style=3D"font-size: 12px;">Inscriptions sur <strong><a href=3D"https://=
+stats.iroquois.fr/track_link.php?p=3DYT00ODE1MjYzMzY7Yj00NDtjPTQ0O2Q9MzAyMj=
+IwMzMyO2U9NTQ4ODY5MTg0O2Y9MzIwMjUzOTMyO2c9NDQ7cj0zMzcwNzAxNjMyO2g9" style=
+=3D"text-decoration: none; mso-line-height-rule: exactly; color: inherit; t=
+ext-decoration-line: none; text-decoration-thickness: initial; text-decorat=
+ion-style: initial; text-decoration-color: initial;">insp.gouv.fr/prepas-ta=
+lents</a></strong> Les candidatures aux classes <strong>"Pr=C3=A9pas Talent=
+s"</strong> INSP-INET ouvriront =C3=A0 partir du lundi 27 janvier 2025 !</s=
+pan></p><p data-pm-slice=3D"1 1 []" style=3D"text-align: left; margin: 0px =
+0px; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0=
+px;"><span style=3D"font-size: 12px;"><br></span></p><p data-pm-slice=3D"1 =
+1 []" style=3D"text-align: left; margin: 0px 0px; margin-top: 0px; margin-r=
+ight: 0px; margin-bottom: 0px; margin-left: 0px;"><br></p></div></td></tr><=
+/table><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" data-gjs-sec=
+tion=3D"1" class=3D"p95" style=3D"border-spacing: 0px; mso-table-lspace: 0p=
+t; mso-table-rspace: 0pt; border-collapse: collapse; -webkit-border-horizon=
+tal-spacing: 0px; -webkit-border-vertical-spacing: 0px; height: 50px; width=
+: 600px; margin: 0 auto; text-align: center;" width=3D"600" height=3D"50" a=
+lign=3D"center"><tr><td valign=3D"top" class=3D"block padding15" style=3D"b=
+order-collapse: collapse; width: 100%; padding: 10px; font-family: Arial; c=
+olor: #000000;" width=3D"100%"><a href=3D"https://stats.iroquois.fr/track_l=
+ink.php?p=3DYT00ODE1MjYzMzY7Yj00NDtjPTQ0O2Q9MzAyMjIwMzMyO2U9NTQ4ODY5MTg0O2Y=
+9MzIwMjUzOTMyO2c9NDQ7cj0zMzcwNzAxNjMyO2g9" target=3D"_blank" style=3D"text-=
+decoration: none; mso-line-height-rule: exactly; color: inherit; text-decor=
+ation-line: none; text-decoration-style: initial; text-decoration-color: in=
+itial; text-decoration-thickness: initial; display: inline-block;"><img src=
+=3D"https://public.iroquois.fr/powow4/44c950bfc7778c88d40539dccc898a1c/Axel=
+-Meimoun/jeminscris2.png" alt=3D"" width=3D"150" style=3D"outline: none; te=
+xt-decoration: none; -ms-interpolation-mode: bicubic; outline-color: initia=
+l; outline-style: none; outline-width: initial; text-decoration-line: none;=
+ text-decoration-style: initial; text-decoration-color: initial; text-decor=
+ation-thickness: initial; border: none; border-top-width: initial; border-t=
+op-style: none; border-top-color: initial; border-right-width: initial; bor=
+der-right-style: none; border-right-color: initial; border-bottom-width: in=
+itial; border-bottom-style: none; border-bottom-color: initial; border-left=
+-width: initial; border-left-style: none; border-left-color: initial; borde=
+r-image-outset: initial; border-image-repeat: initial; border-image-slice: =
+initial; border-image-source: initial; border-image-width: initial; color: =
+black; display: inline-block; max-width: 100%; width: 150px;"></a></td></tr=
+></table><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"6=
+00" height=3D"50" align=3D"center" class=3D"p95" style=3D"border-spacing: 0=
+px; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse=
+; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: =
+0px; height: 50px; width: 600px; margin: 0 auto; text-align: center; margin=
+-top: 0px; margin-right: auto; margin-bottom: 0px; margin-left: auto;"><tr>=
+<td valign=3D"top" width=3D"100%" class=3D"block padding15" style=3D"border=
+-collapse: collapse; width: 100%; padding: 10px; font-family: Arial; color:=
+ rgb(0, 0, 0); padding-top: 10px; padding-right: 10px; padding-bottom: 10px=
+; padding-left: 10px;"><div><p data-pm-slice=3D"1 1 []" style=3D"text-align=
+: left; margin: 0px 0px; margin-top: 0px; margin-right: 0px; margin-bottom:=
+ 0px; margin-left: 0px;"><span style=3D"font-size: 12px;"><strong>Plut=
+=C3=B4t int=C3=A9ress=C3=A9 par une carri=C3=A8re juridique ?</strong></spa=
+n></p><p data-pm-slice=3D"1 1 []" style=3D"text-align: left; margin: 0px 0p=
+x; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px=
+;"><span style=3D"font-size: 12px;"><br></span></p><p data-pm-slice=3D"1 1 =
+[]" style=3D"text-align: left; margin: 0px 0px; margin-top: 0px; margin-rig=
+ht: 0px; margin-bottom: 0px; margin-left: 0px;"><span style=3D"font-size: 1=
+2px;">Pr=C3=A9parez le concours de l=E2=80=99Ecole Nationale de la Magistra=
+ture (ENM) au sein d=E2=80=99une des 7 =C2=AB Pr=C3=A9pas Talents ENM =
+=C2=BB. Les pr=C3=A9pas talents ENM c=E2=80=99est :</span></p><ul style=3D"=
+text-align: left; margin-top: 5px;"><li data-pm-slice=3D"1 1 []" style=3D"t=
+ext-align: left;"><span style=3D"font-size: 12px;">7 classes pouvant accuei=
+llir 118 =C3=A9l=C3=A8ves au total =C3=A0 Paris, Bordeaux, Douai, Lyon, Bes=
+an=C3=A7on, Orl=C3=A9ans et Limoges</span></li><li data-pm-slice=3D"1 1 []"=
+ style=3D"text-align: left;"><span style=3D"font-size: 12px;">Jusqu=
+=E2=80=99=C3=A0 15 % des places au concours de l=E2=80=99ENM offertes aux =
+=C3=A9l=C3=A8ves issus des classes pr=C3=A9pas</span></li><li data-pm-slice=
+=3D"1 1 []" style=3D"text-align: left;"><span style=3D"font-size: 12px;">Un=
+e bourse mensuelle minimale de&nbsp; 382.80=E2=82=AC (montant 2024-2025), =
+=C3=A0 laquelle s=E2=80=99ajoute une aide financi=C3=A8re annuelle de 4 000=
+ euros</span></li><li data-pm-slice=3D"1 1 []" style=3D"text-align: left;">=
+<span style=3D"font-size: 12px;">Un dipl=C3=B4me d=E2=80=99=C3=A9tablisseme=
+nt ENM =C2=AB Culture juridique et pratiques judiciaires =C2=BB =C3=A0 l=
+=E2=80=99issue de la formation</span><span style=3D"font-size: 12px;"><br><=
+/span></li></ul><div style=3D"text-align: left;"><span style=3D"font-size: =
+12px;">Les inscriptions aux classes Pr=C3=A9pas Talents ENM sont ouvertes d=
+u&nbsp;<strong>20 janvier jusqu=E2=80=99au 2 mars 2025</strong>.</span></di=
+v></div></td></tr></table><table cellpadding=3D"0" cellspacing=3D"0" border=
+=3D"0" data-gjs-section=3D"1" class=3D"p95" style=3D"border-spacing: 0px; m=
+so-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; -we=
+bkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; =
+height: 50px; width: 600px; margin: 0 auto; text-align: center;" width=3D"6=
+00" height=3D"50" align=3D"center"><tr><td valign=3D"top" class=3D"block pa=
+dding15" style=3D"border-collapse: collapse; width: 100%; padding: 10px; fo=
+nt-family: Arial; color: #000000;" width=3D"100%"><a href=3D"https://stats.=
+iroquois.fr/track_link.php?p=3DYT00ODE1MjYzMzY7Yj00NDtjPTQ0O2Q9MzAyMjIwMzMy=
+O2U9NTQ4ODY5MTg0O2Y9MzIwMjUzOTMyO2c9NDQ7cj0zMzY4MjYwNzcyO2g9" target=3D"_bl=
+ank" style=3D"text-decoration: none; mso-line-height-rule: exactly; color: =
+inherit; text-decoration-line: none; text-decoration-style: initial; text-d=
+ecoration-color: initial; text-decoration-thickness: initial; display: inli=
+ne-block;"><img src=3D"https://public.iroquois.fr/powow4/44c950bfc7778c88d4=
+0539dccc898a1c/bouton/plus_dinfo_btn.png" alt=3D"" width=3D"150" style=3D"o=
+utline: none; text-decoration: none; -ms-interpolation-mode: bicubic; outli=
+ne-color: initial; outline-style: none; outline-width: initial; text-decora=
+tion-line: none; text-decoration-style: initial; text-decoration-color: ini=
+tial; text-decoration-thickness: initial; border: none; border-top-width: i=
+nitial; border-top-style: none; border-top-color: initial; border-right-wid=
+th: initial; border-right-style: none; border-right-color: initial; border-=
+bottom-width: initial; border-bottom-style: none; border-bottom-color: init=
+ial; border-left-width: initial; border-left-style: none; border-left-color=
+: initial; border-image-outset: initial; border-image-repeat: initial; bord=
+er-image-slice: initial; border-image-source: initial; border-image-width: =
+initial; color: black; display: inline-block; max-width: 100%; width: 150px=
+;"></a></td></tr></table><table cellpadding=3D"0" cellspacing=3D"0" border=
+=3D"0" data-gjs-section=3D"1" class=3D"p95" style=3D"border-spacing: 0px; m=
+so-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; -we=
+bkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; =
+height: 50px; width: 600px; margin: 0 auto; text-align: center;" width=3D"6=
+00" height=3D"50" align=3D"center"><tr><td valign=3D"top" class=3D"block pa=
+dding15" style=3D"border-collapse: collapse; width: 100%; padding: 10px; fo=
+nt-family: Arial; color: #000000;" width=3D"100%"></td></tr></table><table =
+cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"600" height=3D"50=
+" align=3D"center" class=3D"p95" style=3D"border-spacing: 0px; mso-table-ls=
+pace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; -webkit-border=
+-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; height: 50p=
+x; width: 600px; margin: 0 auto; text-align: center; margin-top: 0px; margi=
+n-right: auto; margin-bottom: 0px; margin-left: auto;"><tr><td valign=3D"to=
+p" width=3D"30%" class=3D"block padding15" style=3D"border-collapse: collap=
+se; padding: 10px; font-family: Arial; color: rgb(0, 0, 0); padding-top: 10=
+px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px; width: 3=
+0%;"><img src=3D"https://public.iroquois.fr/powow4/44c950bfc7778c88d40539dc=
+cc898a1c/lettre_internet/article1_nl.png" alt=3D"" width=3D"160" style=3D"o=
+utline: none; text-decoration: none; -ms-interpolation-mode: bicubic; outli=
+ne-color: initial; outline-style: none; outline-width: initial; text-decora=
+tion-line: none; text-decoration-thickness: initial; text-decoration-style:=
+ initial; text-decoration-color: initial; color: black; display: inline-blo=
+ck; max-width: 100%; width: 160px;"></td><td valign=3D"top" width=3D"70%" c=
+lass=3D"block padding15" style=3D"border-collapse: collapse; padding: 10px;=
+ font-family: Arial; color: rgb(0, 0, 0); padding-top: 10px; padding-right:=
+ 10px; padding-bottom: 10px; padding-left: 10px; width: 70%;"><div><p style=
+=3D"text-align: left; margin: 0px 0px; margin-top: 0px; margin-right: 0px; =
+margin-bottom: 0px; margin-left: 0px;"><span style=3D"line-height: 19.425px=
+; font-size: 20px;"><strong>Temps fort M=C3=A9tiers des arts et de la cultu=
+re : <span style=3D"color: #ff0000;">une opportunit=C3=A9</span> pour r=
+=C3=A9fl=C3=A9chir =C3=A0 votre orientation !</strong></span></p><div style=
+=3D"text-align: left;"><span style=3D"font-size: 11pt; line-height: 12px; f=
+ont-family: WordVisiCarriageReturn_MSFontService, Arial, Arial_EmbeddedFont=
+, Arial_MSFontService, sans-serif;"><br></span></div><div style=3D"text-ali=
+gn: left;"><span style=3D"font-size: 12px;">Du vendredi 24 janvier au diman=
+che 2 f=C3=A9vrier 2025, les m=C3=A9tiers qui font la culture (de l'=C3=
+=A9dition =C3=A0 l'industrie musicale en passant par le spectacle vivant et=
+ bien d'autres disciplines encore) sont =C3=A0 l'honneur sur le pass Cultur=
+e. Le format =E2=80=9CVis ma vie=E2=80=9D facilite la mise en relation des =
+15-20 ans avec des professionnels de la culture. Profitez de ces temps d'=
+=C3=A9changes d'une ou deux heures, propos=C3=A9s par les acteurs culturels=
+ pr=C3=A9sents sur le pass Culture pour travailler votre orientation et d=
+=C3=A9couvrir les m=C3=A9tiers de l'art et de la culture !</span></div></di=
+v></td></tr></table><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0"=
+ width=3D"600" height=3D"50" align=3D"center" class=3D"p95" style=3D"border=
+-spacing: 0px; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collaps=
+e: collapse; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertica=
+l-spacing: 0px; height: 50px; width: 600px; margin: 0 auto; text-align: cen=
+ter; margin-top: 0px; margin-right: auto; margin-bottom: 0px; margin-left: =
+auto;"><tr><td valign=3D"top" width=3D"50%" class=3D"block padding15" style=
+=3D"border-collapse: collapse; width: 50%; padding: 10px; font-family: Aria=
+l; color: rgb(0, 0, 0); padding-top: 10px; padding-right: 10px; padding-bot=
+tom: 10px; padding-left: 10px;"><a href=3D"https://stats.iroquois.fr/track_=
+link.php?p=3DYT00ODE1MjYzMzY7Yj00NDtjPTQ0O2Q9MzAyMjIwMzMyO2U9NTQ4ODY5MTg0O2=
+Y9MzIwMjUzOTMyO2c9NDQ7cj0zMzY4MjU5NzUyO2g9" target=3D"_blank" style=3D"text=
+-decoration: none; mso-line-height-rule: exactly; color: inherit; text-deco=
+ration-line: none; text-decoration-style: initial; text-decoration-color: i=
+nitial; text-decoration-thickness: initial; display: inline-block;"><img sr=
+c=3D"https://public.iroquois.fr/powow4/44c950bfc7778c88d40539dccc898a1c/bou=
+ton/ensavoirplusbtn.png" alt=3D"" width=3D"150" style=3D"outline: none; tex=
+t-decoration: none; -ms-interpolation-mode: bicubic; outline-color: initial=
+; outline-style: none; outline-width: initial; text-decoration-line: none; =
+text-decoration-style: initial; text-decoration-color: initial; text-decora=
+tion-thickness: initial; border: none; border-top-width: initial; border-to=
+p-style: none; border-top-color: initial; border-right-width: initial; bord=
+er-right-style: none; border-right-color: initial; border-bottom-width: ini=
+tial; border-bottom-style: none; border-bottom-color: initial; border-left-=
+width: initial; border-left-style: none; border-left-color: initial; border=
+-image-outset: initial; border-image-repeat: initial; border-image-slice: i=
+nitial; border-image-source: initial; border-image-width: initial; color: b=
+lack; display: inline-block; max-width: 100%; width: 150px;"></a></td><td v=
+align=3D"top" width=3D"50%" class=3D"block padding15" style=3D"border-colla=
+pse: collapse; width: 50%; padding: 10px; font-family: Arial; color: rgb(0,=
+ 0, 0); padding-top: 10px; padding-right: 10px; padding-bottom: 10px; paddi=
+ng-left: 10px;"><a href=3D"https://stats.iroquois.fr/track_link.php?p=3DYT0=
+0ODE1MjYzMzY7Yj00NDtjPTQ0O2Q9MzAyMjIwMzMyO2U9NTQ4ODY5MTg0O2Y9MzIwMjUzOTMyO2=
+c9NDQ7cj0zMzY4MjU5OTU2O2g9" target=3D"_blank" style=3D"text-decoration: non=
+e; mso-line-height-rule: exactly; color: inherit; text-decoration-line: non=
+e; text-decoration-style: initial; text-decoration-color: initial; text-dec=
+oration-thickness: initial; display: inline-block;"><img src=3D"https://pub=
+lic.iroquois.fr/powow4/44c950bfc7778c88d40539dccc898a1c/bouton/btn_dlte.png=
+" alt=3D"" width=3D"185" height=3D"37" style=3D"outline: none; text-decorat=
+ion: none; -ms-interpolation-mode: bicubic; outline-color: initial; outline=
+-style: none; outline-width: initial; text-decoration-line: none; text-deco=
+ration-style: initial; text-decoration-color: initial; text-decoration-thic=
+kness: initial; border: none; border-top-width: initial; border-top-style: =
+none; border-top-color: initial; border-right-width: initial; border-right-=
+style: none; border-right-color: initial; border-bottom-width: initial; bor=
+der-bottom-style: none; border-bottom-color: initial; border-left-width: in=
+itial; border-left-style: none; border-left-color: initial; border-image-ou=
+tset: initial; border-image-repeat: initial; border-image-slice: initial; b=
+order-image-source: initial; border-image-width: initial; color: black; dis=
+play: inline-block; max-width: 100%; width: 185px; height: 37px;"></a></td>=
+</tr></table><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=
+=3D"600" height=3D"50" align=3D"center" class=3D"p95" style=3D"border-spaci=
+ng: 0px; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: col=
+lapse; -webkit-border-horizontal-spacing: 0px; -webkit-border-vertical-spac=
+ing: 0px; height: 50px; width: 600px; margin: 0 auto; text-align: center; m=
+argin-top: 0px; margin-right: auto; margin-bottom: 0px; margin-left: auto;"=
+><tr><td valign=3D"top" width=3D"100%" class=3D"block padding15" style=3D"b=
+order-collapse: collapse; width: 100%; padding: 10px; font-family: Arial; c=
+olor: rgb(0, 0, 0); padding-top: 10px; padding-right: 10px; padding-bottom:=
+ 10px; padding-left: 10px;"></td></tr></table><table cellpadding=3D"0" cell=
+spacing=3D"0" border=3D"0" width=3D"600" height=3D"50" align=3D"center" cla=
+ss=3D"p95" style=3D"border-spacing: 0px; mso-table-lspace: 0pt; mso-table-r=
+space: 0pt; border-collapse: collapse; -webkit-border-horizontal-spacing: 0=
+px; -webkit-border-vertical-spacing: 0px; height: 50px; width: 600px; margi=
+n: 0 auto; text-align: center; margin-top: 0px; margin-right: auto; margin-=
+bottom: 0px; margin-left: auto;"><tr><td valign=3D"top" width=3D"30%" class=
+=3D"block padding15" style=3D"border-collapse: collapse; padding: 10px; fon=
+t-family: Arial; color: rgb(0, 0, 0); padding-top: 10px; padding-right: 10p=
+x; padding-bottom: 10px; padding-left: 10px; width: 30%;"><img src=3D"https=
+://public.iroquois.fr/powow4/44c950bfc7778c88d40539dccc898a1c/lettre_intern=
+et/articleinspire.png" alt=3D"" width=3D"160" style=3D"outline: none; text-=
+decoration: none; -ms-interpolation-mode: bicubic; outline-color: initial; =
+outline-style: none; outline-width: initial; text-decoration-line: none; te=
+xt-decoration-thickness: initial; text-decoration-style: initial; text-deco=
+ration-color: initial; color: black; display: inline-block; max-width: 100%=
+; width: 160px;"></td><td valign=3D"top" width=3D"70%" class=3D"block paddi=
+ng15" style=3D"border-collapse: collapse; padding: 10px; font-family: Arial=
+; color: rgb(0, 0, 0); padding-top: 10px; padding-right: 10px; padding-bott=
+om: 10px; padding-left: 10px; width: 70%;"><div><p style=3D"text-align: jus=
+tify; margin: 0px 0px; margin-top: 0px; margin-right: 0px; margin-bottom: 0=
+px; margin-left: 0px;"><span style=3D"font-size: 20px;"><strong>Et si votre=
+ exp=C3=A9rience =C3=A9tudiante<span style=3D"color: rgb(255, 0, 0);"> aida=
+it des lyc=C3=A9ens</span> ?</strong></span></p><div style=3D"text-align: j=
+ustify;"><span style=3D"font-size: 11pt; line-height: 12px; font-family: Wo=
+rdVisiCarriageReturn_MSFontService, Arial, Arial_EmbeddedFont, Arial_MSFont=
+Service, sans-serif;"><br></span></div><div style=3D"text-align: justify;">=
+<span style=3D"font-size: 12px;">=C3=80 l'approche des v=C5=93ux Parcoursup=
+, les terminales ont mille questions en t=C3=AAte : contenu des cours, char=
+ge de travail, rythme, d=C3=A9bouch=C3=A9s, vie =C3=A9tudiante... Qui mieux=
+ que vous pour leur r=C3=A9pondre ? </span></div><div style=3D"text-align: =
+justify;"><span style=3D"font-size: 12px;"><br></span></div><div style=3D"t=
+ext-align: justify;"><span style=3D"font-size: 12px;">Quelques minutes suff=
+isent pour r=C3=A9pondre =C3=A0 leurs questions, partager vos conseils et l=
+es rassurer.</span></div></div></td></tr></table><table cellpadding=3D"0" c=
+ellspacing=3D"0" border=3D"0" width=3D"600" height=3D"50" align=3D"center" =
+class=3D"p95" style=3D"border-spacing: 0px; mso-table-lspace: 0pt; mso-tabl=
+e-rspace: 0pt; border-collapse: collapse; -webkit-border-horizontal-spacing=
+: 0px; -webkit-border-vertical-spacing: 0px; height: 50px; width: 600px; ma=
+rgin: 0 auto; text-align: center; margin-top: 0px; margin-right: auto; marg=
+in-bottom: 0px; margin-left: auto;"><tr><td valign=3D"top" width=3D"25%" cl=
+ass=3D"block padding15" style=3D"border-collapse: collapse; width: 25%; pad=
+ding: 10px; font-family: Arial; color: rgb(0, 0, 0); padding-top: 10px; pad=
+ding-right: 10px; padding-bottom: 10px; padding-left: 10px;"><a href=3D"htt=
+ps://stats.iroquois.fr/track_link.php?p=3DYT00ODE1MjYzMzY7Yj00NDtjPTQ0O2Q9M=
+zAyMjIwMzMyO2U9NTQ4ODY5MTg0O2Y9MzIwMjUzOTMyO2c9NDQ7cj0zMzY4MjYwNTY4O2g9" ta=
+rget=3D"_blank" style=3D"text-decoration: none; mso-line-height-rule: exact=
+ly; color: inherit; text-decoration-line: none; text-decoration-style: init=
+ial; text-decoration-color: initial; text-decoration-thickness: initial; di=
+splay: inline-block;"><img src=3D"https://public.iroquois.fr/powow4/44c950b=
+fc7778c88d40539dccc898a1c/bouton/ensavoirplusbtn.png" alt=3D"" width=3D"150=
+" style=3D"outline: none; text-decoration: none; -ms-interpolation-mode: bi=
+cubic; outline-color: initial; outline-style: none; outline-width: initial;=
+ text-decoration-line: none; text-decoration-style: initial; text-decoratio=
+n-color: initial; text-decoration-thickness: initial; border: none; border-=
+top-width: initial; border-top-style: none; border-top-color: initial; bord=
+er-right-width: initial; border-right-style: none; border-right-color: init=
+ial; border-bottom-width: initial; border-bottom-style: none; border-bottom=
+-color: initial; border-left-width: initial; border-left-style: none; borde=
+r-left-color: initial; border-image-outset: initial; border-image-repeat: i=
+nitial; border-image-slice: initial; border-image-source: initial; border-i=
+mage-width: initial; color: black; display: inline-block; max-width: 100%; =
+width: 150px;"></a></td></tr></table><table cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" width=3D"600" height=3D"50" align=3D"center" class=3D"p=
+95" style=3D"border-spacing: 0px; mso-table-lspace: 0pt; mso-table-rspace: =
+0pt; border-collapse: collapse; -webkit-border-horizontal-spacing: 0px; -we=
+bkit-border-vertical-spacing: 0px; height: 50px; width: 600px; margin: 0 au=
+to; text-align: center; margin-top: 0px; margin-right: auto; margin-bottom:=
+ 0px; margin-left: auto;"><tr><td valign=3D"top" width=3D"100%" class=3D"bl=
+ock padding15" style=3D"border-collapse: collapse; width: 100%; padding: 10=
+px; font-family: Arial; color: rgb(0, 0, 0); padding-top: 10px; padding-rig=
+ht: 10px; padding-bottom: 10px; padding-left: 10px;"></td></tr></table><tab=
+le cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"600" height=3D=
+"20" align=3D"center" class=3D"p95" style=3D"border-spacing: 0px; mso-table=
+-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; -webkit-bor=
+der-horizontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; height: =
+20px; width: 600px; margin: 0 auto; text-align: center; margin-top: 0px; ma=
+rgin-right: auto; margin-bottom: 0px; margin-left: auto;"><tr><td valign=3D=
+"center" width=3D"100%" class=3D"block padding15" style=3D"border-collapse:=
+ collapse; width: 100%; padding: 10px; font-family: Arial; color: rgb(0, 0,=
+ 0); padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-=
+left: 10px;"><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=
+=3D"100%" height=3D"1" style=3D"border-spacing: 0px; mso-table-lspace: 0pt;=
+ mso-table-rspace: 0pt; border-collapse: collapse; -webkit-border-horizonta=
+l-spacing: 0px; -webkit-border-vertical-spacing: 0px; width: 100%; height: =
+1px;"><tr><td width=3D"100%" height=3D"1" bgcolor=3D"rgb(221, 221, 221)" st=
+yle=3D"border-collapse: collapse; height: 1px; width: 100%; background-colo=
+r: rgb(221, 221, 221); font-size: 1px; line-height: 1px; font-family: Arial=
+; color: rgb(0, 0, 0);"><div>&nbsp;
+                      </div></td></tr></table></td></tr></table><table cell=
+padding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"600" height=3D"50" al=
+ign=3D"center" class=3D"p95" style=3D"border-spacing: 0px; mso-table-lspace=
+: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; -webkit-border-hor=
+izontal-spacing: 0px; -webkit-border-vertical-spacing: 0px; height: 50px; w=
+idth: 600px; margin: 0 auto; text-align: center; margin-top: 0px; margin-ri=
+ght: auto; margin-bottom: 0px; margin-left: auto;"><tr><td valign=3D"top" w=
+idth=3D"100%" class=3D"block padding15" style=3D"border-collapse: collapse;=
+ width: 100%; padding: 10px; font-family: Arial; color: rgb(0, 0, 0); paddi=
+ng-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px=
+;"><a href=3D"https://stats.iroquois.fr/track_link.php?p=3DYT00ODE1MjYzMzY7=
+Yj00NDtjPTQ0O2Q9MzAyMjIwMzMyO2U9NTQ4ODY5MTg0O2Y9MzIwMjUzOTMyO2c9NDQ7cj0yMDI=
+4OTAyMDM2O2g9" target=3D"_blank" style=3D"text-decoration: none; mso-line-h=
+eight-rule: exactly; color: inherit; text-decoration-line: none; text-decor=
+ation-thickness: initial; text-decoration-style: initial; text-decoration-c=
+olor: initial; display: inline-block;"><img src=3D"https://public.iroquois.=
+fr/powow4/44c950bfc7778c88d40539dccc898a1c/sign.png" alt=3D"" width=3D"580"=
+ style=3D"border: none; border-top-width: initial; border-right-width: init=
+ial; border-bottom-width: initial; border-left-width: initial; border-top-s=
+tyle: none; border-right-style: none; border-bottom-style: none; border-lef=
+t-style: none; border-top-color: initial; border-right-color: initial; bord=
+er-bottom-color: initial; border-left-color: initial; border-image-source: =
+initial; border-image-slice: initial; border-image-width: initial; border-i=
+mage-outset: initial; border-image-repeat: initial; outline: none; text-dec=
+oration: none; -ms-interpolation-mode: bicubic; outline-color: initial; out=
+line-style: none; outline-width: initial; text-decoration-line: none; text-=
+decoration-thickness: initial; text-decoration-style: initial; text-decorat=
+ion-color: initial; color: black; display: inline-block; max-width: 100%; w=
+idth: 580px;"></a></td></tr></table><table cellpadding=3D"0" cellspacing=3D=
+"0" border=3D"0" width=3D"600" height=3D"50" align=3D"center" class=3D"p95"=
+ style=3D"border-spacing: 0px; mso-table-lspace: 0pt; mso-table-rspace: 0pt=
+; border-collapse: collapse; -webkit-border-horizontal-spacing: 0px; -webki=
+t-border-vertical-spacing: 0px; height: 50px; width: 600px; margin: 0 auto;=
+ text-align: center; margin-top: 0px; margin-right: auto; margin-bottom: 0p=
+x; margin-left: auto;"><tr><td valign=3D"top" width=3D"100%" class=3D"block=
+ padding15" style=3D"border-collapse: collapse; width: 100%; padding: 10px;=
+ font-family: Arial; color: rgb(0, 0, 0); padding-top: 10px; padding-right:=
+ 10px; padding-bottom: 10px; padding-left: 10px;"><div><table border=3D"0" =
+cellspacing=3D"0" cellpadding=3D"0" style=3D"mso-table-lspace: 0pt; mso-tab=
+le-rspace: 0pt; -webkit-border-horizontal-spacing: 0px; -webkit-border-vert=
+ical-spacing: 0px; border-collapse: collapse; border-spacing: 0px; font-var=
+iant-numeric: inherit; font-variant-east-asian: inherit; font-stretch: inhe=
+rit; font-size: 15px; line-height: inherit; color: #000000; width: 450pt;">=
+<tr><td valign=3D"top" width=3D"580" style=3D"border-collapse: collapse; wi=
+dth: 580px; padding: 7.5pt;"><div style=3D"border: 0px; font: inherit; marg=
+in: 0px; padding: 0px; vertical-align: baseline; color: inherit;"><div styl=
+e=3D"border: 0px; font: inherit; margin: 0px; padding: 0px; vertical-align:=
+ baseline; color: inherit;"><p align=3D"center" style=3D"font-size: 12pt; m=
+argin: 0px 0px; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; mar=
+gin-left: 0px;"><span style=3D"border: 0px; font-style: inherit; font-varia=
+nt: inherit; font-weight: inherit; font-stretch: inherit; font-size: 7pt; l=
+ine-height: inherit; font-family: Verdana, sans-serif; margin: 0px; padding=
+: 0px; vertical-align: baseline;">Des campagnes de communication sur la vie=
+ =C3=A9tudiante peuvent =C3=AAtre r=C3=A9alis=C3=A9es via mail ou sms. L'en=
+voi de ce mail a =C3=A9t=C3=A9 fait par le CNOUS, sans transmission d'aucun=
+e donn=C3=A9e personnelle =C3=A0 nos partenaires. Conform=C3=A9ment au R=
+=C3=A8glement G=C3=A9n=C3=A9ral sur la Protection des donn=C3=A9es, adopt=
+=C3=A9 le 14 avril 2016, vous b=C3=A9n=C3=A9ficiez d'un droit d'acc=C3=
+=A8s, de rectification, de portabilit=C3=A9, d'effacement de celui-ci ou d'=
+une limitation de traitement des donn=C3=A9es. Vous pouvez exercer vos droi=
+ts en suivant les consignes d=C3=A9sign=C3=A9es dans la notice d'informatio=
+n de la plateforme MesServices : </span>&nbsp; <span style=3D"border: 0px; =
+font-style: inherit; font-variant: inherit; font-weight: inherit; font-stre=
+tch: inherit; font-size: inherit; line-height: inherit; font-family: Arial,=
+ sans-serif; margin: 0px; padding: 0px; vertical-align: baseline;"><a href=
+=3D"https://stats.iroquois.fr/track_link.php?p=3DYT00ODE1MjYzMzY7Yj00NDtjPT=
+Q0O2Q9MzAyMjIwMzMyO2U9NTQ4ODY5MTg0O2Y9MzIwMjUzOTMyO2c9NDQ7cj0yNzg3MDkyO2g9"=
+ target=3D"_blank" rel=3D"noopener noreferrer" data-auth=3D"NotApplicable" =
+data-safelink=3D"true" data-linkindex=3D"9" style=3D"text-decoration: none;=
+ mso-line-height-rule: exactly; color: inherit; text-decoration-line: none;=
+ text-decoration-thickness: initial; text-decoration-style: initial; text-d=
+ecoration-color: initial; border: 0px; font: inherit; margin: 0px; padding:=
+ 0px; vertical-align: baseline;"><span style=3D"border: 0px; font-style: in=
+herit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; =
+font-size: 7pt; line-height: inherit; font-family: Verdana, sans-serif; mar=
+gin: 0px; padding: 0px; vertical-align: baseline; color: inherit;">&nbsp;ht=
+tps://www.messervices.etudiant.gouv.fr/envole/page/?t=3Dmentions_legales#in=
+fosdonneespersonnelles </span></a></span>&nbsp; <span style=3D"border: 0px;=
+ font-style: inherit; font-variant: inherit; font-weight: inherit; font-str=
+etch: inherit; font-size: 7pt; line-height: inherit; font-family: Verdana, =
+sans-serif; margin: 0px; padding: 0px; vertical-align: baseline;">&nbsp; ou=
+ en vous adressant au D=C3=A9l=C3=A9gu=C3=A9 =C3=A0 la protection des donn=
+=C3=A9es de votre Crous.</span></p></div></div><div><br></div></td></tr></t=
+able></div></td></tr></table><table cellpadding=3D"0" cellspacing=3D"0" bor=
+der=3D"0" width=3D"600" height=3D"50" align=3D"center" class=3D"p95" style=
+=3D"border-spacing: 0px; mso-table-lspace: 0pt; mso-table-rspace: 0pt; bord=
+er-collapse: collapse; -webkit-border-horizontal-spacing: 0px; -webkit-bord=
+er-vertical-spacing: 0px; height: 50px; width: 600px; margin: 0 auto; text-=
+align: center; margin-top: 0px; margin-right: auto; margin-bottom: 0px; mar=
+gin-left: auto;"><tr><td valign=3D"top" width=3D"50%" align=3D"left" class=
+=3D"block padding15" style=3D"border-collapse: collapse; width: 50%; paddin=
+g: 10px; font-family: Arial; color: rgb(0, 0, 0); text-align: left; padding=
+-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px;"=
+><a href=3D"https://pwlink.national.lescrous.fr/unsubscribe.php?p=3Daj00ODE=
+1MjYzMzY7az00NDtsPTQ0O209MzAyMjIwMzMyO289MzIwMjUzOTMyO3A9U3Vic2NyaWJlci5Vbn=
+N1YnNjcmliZTtxPUNhbXBhaWduO2U9NTQ4ODY5MTg0O2g9" target=3D"_blank" style=3D"=
+text-decoration: none; mso-line-height-rule: exactly; color: inherit; text-=
+decoration-line: none; text-decoration-thickness: initial; text-decoration-=
+style: initial; text-decoration-color: initial; display: inline-block;"><im=
+g src=3D"https://public.iroquois.fr/powow4/44c950bfc7778c88d40539dccc898a1c=
+/bouton/des_nl.png" alt=3D"" width=3D"126" style=3D"border: none; border-to=
+p-width: initial; border-right-width: initial; border-bottom-width: initial=
+; border-left-width: initial; border-top-style: none; border-right-style: n=
+one; border-bottom-style: none; border-left-style: none; border-top-color: =
+initial; border-right-color: initial; border-bottom-color: initial; border-=
+left-color: initial; border-image-source: initial; border-image-slice: init=
+ial; border-image-width: initial; border-image-outset: initial; border-imag=
+e-repeat: initial; outline: none; text-decoration: none; -ms-interpolation-=
+mode: bicubic; outline-color: initial; outline-style: none; outline-width: =
+initial; text-decoration-line: none; text-decoration-thickness: initial; te=
+xt-decoration-style: initial; text-decoration-color: initial; color: black;=
+ display: inline-block; max-width: 100%; width: 126px;"></a></td><td valign=
+=3D"top" width=3D"50%" align=3D"right" class=3D"block padding15" style=3D"b=
+order-collapse: collapse; width: 50%; padding: 10px; font-family: Arial; co=
+lor: rgb(0, 0, 0); text-align: right; padding-top: 10px; padding-right: 10p=
+x; padding-bottom: 10px; padding-left: 10px;"><a href=3D"https://stats.iroq=
+uois.fr/track_link.php?p=3DYT00ODE1MjYzMzY7Yj00NDtjPTQ0O2Q9MzAyMjIwMzMyO2U9=
+NTQ4ODY5MTg0O2Y9MzIwMjUzOTMyO2c9NDQ7cj0yMDI4OTAyMDM2O2g9" target=3D"_blank"=
+ style=3D"text-decoration: none; mso-line-height-rule: exactly; color: inhe=
+rit; text-decoration-line: none; text-decoration-thickness: initial; text-d=
+ecoration-style: initial; text-decoration-color: initial; display: inline-b=
+lock;"><img src=3D"https://public.iroquois.fr/powow4/44c950bfc7778c88d40539=
+dccc898a1c/dernier_signxx.png" alt=3D"" width=3D"280" style=3D"border: none=
+; border-top-width: initial; border-right-width: initial; border-bottom-wid=
+th: initial; border-left-width: initial; border-top-style: none; border-rig=
+ht-style: none; border-bottom-style: none; border-left-style: none; border-=
+top-color: initial; border-right-color: initial; border-bottom-color: initi=
+al; border-left-color: initial; border-image-source: initial; border-image-=
+slice: initial; border-image-width: initial; border-image-outset: initial; =
+border-image-repeat: initial; outline: none; text-decoration: none; -ms-int=
+erpolation-mode: bicubic; outline-color: initial; outline-style: none; outl=
+ine-width: initial; text-decoration-line: none; text-decoration-thickness: =
+initial; text-decoration-style: initial; text-decoration-color: initial; co=
+lor: black; display: inline-block; max-width: 100%; width: 280px;"></a><a h=
+ref=3D"https://stats.iroquois.fr/track_link.php?p=3DYT00ODE1MjYzMzY7Yj00NDt=
+jPTQ0O2Q9MzAyMjIwMzMyO2U9NTQ4ODY5MTg0O2Y9MzIwMjUzOTMyO2c9NDQ7cj0xMzU4MjUyMD=
+M2O2g9" target=3D"_blank" style=3D"text-decoration: none; mso-line-height-r=
+ule: exactly; color: inherit; text-decoration-line: none; text-decoration-t=
+hickness: initial; text-decoration-style: initial; text-decoration-color: i=
+nitial; display: inline-block;"><img src=3D"https://public.iroquois.fr/powo=
+w4/44c950bfc7778c88d40539dccc898a1c/etud_signx.png" alt=3D"" width=3D"280" =
+style=3D"border: none; border-top-width: initial; border-right-width: initi=
+al; border-bottom-width: initial; border-left-width: initial; border-top-st=
+yle: none; border-right-style: none; border-bottom-style: none; border-left=
+-style: none; border-top-color: initial; border-right-color: initial; borde=
+r-bottom-color: initial; border-left-color: initial; border-image-source: i=
+nitial; border-image-slice: initial; border-image-width: initial; border-im=
+age-outset: initial; border-image-repeat: initial; outline: none; text-deco=
+ration: none; -ms-interpolation-mode: bicubic; outline-color: initial; outl=
+ine-style: none; outline-width: initial; text-decoration-line: none; text-d=
+ecoration-thickness: initial; text-decoration-style: initial; text-decorati=
+on-color: initial; color: black; display: inline-block; max-width: 100%; wi=
+dth: 280px;"></a></td></tr></table></td></tr></table>  =0A<a href=3D"https:=
+//pwlink.national.lescrous.fr/track_pixel_click.php?p=3DYT00ODE1MjYzMzY7Yj0=
+0NDtjPTQ0O2Q9MzAyMjIwMzMyO2Y9MzIwMjUzOTMyO2U9NTQ4ODY5MTg0O2g9"><img src=3D"=
+https://stats.iroquois.fr/track_open.php?p=3DYT00ODE1MjYzMzY7Yj00NDtjPTQ0O2=
+Q9MzAyMjIwMzMyO2Y9MzIwMjUzOTMyO2U9NTQ4ODY5MTg0O2g9" width=3D"1" height=3D"1=
+" alt=3D"." border=3D"0" /></a>=0A=0A</body>
+</html>
+
+
+
+--b1_ca362d75793c82339606d3d730a91ed7--
+

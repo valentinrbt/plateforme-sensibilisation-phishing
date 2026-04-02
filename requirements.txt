@@ -1,0 +1,6 @@
+flask
+flask-cors
+gunicorn
+requests
+bs4
+python-dateutil

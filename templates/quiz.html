@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="../static/css/styles.css">
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <h1>Phishing Awareness Quiz</h1>
+            <nav>
+                <ul class="navbar">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="beginner.html">Beginner</a></li>
+                    <li><a href="advanced.html">Advanced</a></li>
+                    <li><a href="analyzer.html">Analyzer</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                    <li><a href="about_us.html">About us</a></li>
+                </ul>
+            </nav>
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                🌙
+            </button>
+        </header>
+        <main>
+            <h2>Phishing Awareness Quiz</h2>
+            <div id="quiz">
+
+                <h3>Module 1: General Knowledge</h3>
+
+                <div class="question">
+                    <p>1. What is phishing?</p>
+                    <button onclick="answer(this, true)">A method to trick people into giving personal information</button>
+                    <button onclick="answer(this, false)">A type of fishing in the sea</button>
+                </div>
+
+                <div class="question">
+                    <p>2. What is the main goal of phishing?</p>
+                    <button onclick="answer(this, false)">To fix computer problems</button>
+                    <button onclick="answer(this, true)">To steal personal information like passwords</button>
+                </div>
+
+                <div class="question">
+                    <p>3. What should you do if you receive a suspicious email?</p>
+                    <button onclick="answer(this, true)">Avoid clicking links and report it</button>
+                    <button onclick="answer(this, false)">Forward it to your friends</button>
+                </div>
+
+                <h3>Module 2: Email Phishing</h3>
+
+                <div class="question">
+                    <p>4. An email asks you to reset your password and provides a link. What should you do?</p>
+                    <button onclick="answer(this, true)">Go directly to the official website</button>
+                    <button onclick="answer(this, false)">Click the link without checking</button>
+                </div>
+
+                <div class="question">
+                    <p>5. What is the best way to verify an unexpected email from your bank?</p>
+                    <button onclick="answer(this, false)">Reply to the email</button>
+                    <button onclick="answer(this, true)">Call the bank using their official number</button>
+                </div>
+
+                <div class="question">
+                    <p>6. The sender email looks like support@amaz0n-secure.com. Is it safe?</p>
+                    <button onclick="answer(this, false)">Yes</button>
+                    <button onclick="answer(this, true)">No, it's a fake domain</button>
+                </div>
+
+                <div class="question">
+                    <p>7. You receive an email with no personalization and a .zip file attached. What is the safest action?</p>
+                    <button onclick="answer(this, true)">Delete it immediately</button>
+                    <button onclick="answer(this, false)">Open the file to see what's inside</button>
+                </div>
+
+                <div class="question">
+                    <p>8. Which of these is a phishing red flag?</p>
+                    <button onclick="answer(this, true)">Urgent message with unknown sender</button>
+                    <button onclick="answer(this, false)">Personalized greeting from your boss</button>
+                </div>
+
+                <div class="question">
+                    <p>9. What is “spear phishing”?</p>
+                    <button onclick="answer(this, false)">Mass spam attacks</button>
+                    <button onclick="answer(this, true)">Targeted phishing at a specific individual</button>
+                </div>
+                
+                <div class="question">
+                    <p>10. Which of these file types is most suspicious in an unexpected email?</p>
+                    <button onclick="answer(this, true)">.exe</button>
+                    <button onclick="answer(this, false)">.txt</button>
+                </div>
+
+                <div class="question">
+                    <p>11. How can attackers make phishing emails more convincing?</p>
+                    <button onclick="answer(this, true)">By imitating known contacts or logos</button>
+                    <button onclick="answer(this, false)">By sending in all caps</button>
+                </div>
+                
+                <div class="question">
+                    <p>12. Why should you avoid clicking "Unsubscribe" in suspicious emails?</p>
+                    <button onclick="answer(this, true)">It confirms your address to attackers</button>
+                    <button onclick="answer(this, false)">It always removes you from the list</button>
+                </div>
+                
+                <div class="question">
+                    <p>13. What is domain spoofing?</p>
+                    <button onclick="answer(this, false)">When websites crash from overload</button>
+                    <button onclick="answer(this, true)">When attackers forge a trusted sender's domain</button>
+                </div>  
+
+                <h3>Module 3: Smishing & Vishing</h3>
+
+                <div class="question">
+                    <p>14. What is "smishing"?</p>
+                    <button onclick="answer(this, true)">Phishing via SMS</button>
+                    <button onclick="answer(this, false)">Fishing in small lakes</button>
+                </div>
+
+                <div class="question">
+                    <p>15. You get an SMS saying your package is waiting and asks you to click a link. What do you do?</p>
+                    <button onclick="answer(this, true)">Go to the delivery website manually</button>
+                    <button onclick="answer(this, false)">Click the link right away</button>
+                </div>
+
+                <div class="question">
+                    <p>16. A caller pretends to be from your bank and asks for your PIN. What do you do?</p>
+                    <button onclick="answer(this, false)">Tell them the PIN</button>
+                    <button onclick="answer(this, true)">Hang up and call the official bank number</button>
+                </div>
+
+                <h3>Module 4: Website Security</h3>
+
+                <div class="question">
+                    <p>17. What does the padlock symbol in the browser bar mean?</p>
+                    <button onclick="answer(this, true)">The connection is encrypted</button>
+                    <button onclick="answer(this, false)">The website is 100% safe</button>
+                </div>
+
+                <div class="question">
+                    <p>18. What should you check before entering your password on a website?</p>
+                    <button onclick="answer(this, true)">The URL and certificate</button>
+                    <button onclick="answer(this, false)">If the site looks modern</button>
+                </div>
+
+                <div class="question">
+                    <p>19. What is a common sign of a phishing website?</p>
+                    <button onclick="answer(this, false)">Modern design and animations</button>
+                    <button onclick="answer(this, true)">Slightly misspelled URL</button>
+                </div>
+
+                <h3>Module 5: Passwords & Authentication</h3>
+
+                <div class="question">
+                    <p>20. Which is a strong password?</p>
+                    <button onclick="answer(this, true)">G!84$zMn2Q@p</button>
+                    <button onclick="answer(this, false)">12345678</button>
+                </div>
+
+                <div class="question">
+                    <p>21. What is two-factor authentication (2FA)?</p>
+                    <button onclick="answer(this, false)">Using the same password twice</button>
+                    <button onclick="answer(this, true)">A method that requires two steps to log in</button>
+                </div>
+
+                <div class="question">
+                    <p>22. Why should you be cautious with public Wi-Fi?</p>
+                    <button onclick="answer(this, true)">It can be monitored or spoofed</button>
+                    <button onclick="answer(this, false)">It blocks phishing emails</button>
+                </div>
+
+                <h3>Module 6: Real-Life Scenarios</h3>
+
+                <div class="question">
+                    <p>23. You receive a message from your CEO asking for urgent gift card purchases. What is the safest action?</p>
+                    <button onclick="answer(this, false)">Buy them immediately</button>
+                    <button onclick="answer(this, true)">Call or verify through another channel</button>
+                </div>
+
+                <div class="question">
+                    <p>24. You just clicked a phishing link. What do you do?</p>
+                    <button onclick="answer(this, true)">Disconnect, scan your PC, report it</button>
+                    <button onclick="answer(this, false)">Ignore it and continue browsing</button>
+                </div>
+
+                <div class="question">
+                    <p>25. You receive a calendar invite from someone you don't know. It contains a strange Zoom link. What should you do?</p>
+                    <button onclick="answer(this, true)">Do not click and report the invite as suspicious</button>
+                    <button onclick="answer(this, false)">Click the link to see what it's about</button>
+                </div>
+
+                <div class="question">
+                    <p>26. A pop-up appears saying "Your computer is infected! Call Microsoft now!" What should you do?</p>
+                    <button onclick="answer(this, false)">Call the number immediately</button>
+                    <button onclick="answer(this, true)">Close the window and scan your PC with antivirus</button>
+                </div>
+
+                <div class="question">
+                    <p>27. You receive an email from your colleague's real address asking to urgently review a document on a file-sharing site. It asks for login info. What do you do?</p>
+                    <button onclick="answer(this, false)">Enter your credentials to access it</button>
+                    <button onclick="answer(this, true)">Call your colleague to confirm before opening</button>
+                </div>
+
+                <div class="question">
+                    <p>28. A job offer arrives with a great salary, but asks for your ID and bank details immediately. What's your response?</p>
+                    <button onclick="answer(this, true)">Decline and verify the company through official means</button>
+                    <button onclick="answer(this, false)">Send your details as requested</button>
+                </div>
+
+                <div id="result" style="margin-top: 20px; font-weight: bold;"></div>
+                <div style="text-align: center;">
+                    <button id="restartBtn" onclick="restartQuiz()" style="display: none; margin-top: 10px;">Restart Quiz
+                    </button>                
+                </div>
+            </div>
+        </main>
+        <footer>
+            <p>&copy; 2025 Phishing Prevention Platform. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="../static/js/main.js"></script>
+    <script src="../static/js/quiz.js"></script>
+</body>
+</html>

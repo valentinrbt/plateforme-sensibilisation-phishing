@@ -1,0 +1,49 @@
+#resultContainer {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-top: 20px;
+    overflow-x: auto; /* barre de défilement horizontale si nécessaire */
+    max-width: 100%;
+}
+
+form#uploadForm {
+    background-color: #d0ebf0;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+form#uploadForm button {
+    padding: 10px 20px;
+    font-weight: bold;
+    background-color: #00707f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+form#uploadForm button:hover {
+    background-color: #0a9396;
+}
+
+#resultOutput {
+    margin: 0; 
+    padding: 0;
+}
+
+#resultText, #logsText {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: Consolas, monospace;
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+#resultOutput::first-line {
+    font-weight: bold;
+    color: #005f73;
+}

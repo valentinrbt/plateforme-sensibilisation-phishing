@@ -1,0 +1,60 @@
+.question {
+    margin-bottom: 30px;
+}
+
+.question p {
+    font-weight: bold;
+}
+
+.question button {
+    margin: 5px;
+    padding: 10px 15px;
+    border: none;
+    background-color: #005f73;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.question button:hover {
+    background-color: #0a9396;
+}
+
+.question button.correct {
+    background-color: #2ecc71;
+}
+
+.question button.wrong {
+    background-color: #e74c3c;
+}
+
+#quiz h3 {
+    background-color: #e0f7fa;
+    padding: 10px;
+    border-left: 5px solid #005f73;
+    margin-top: 40px;
+    border-radius: 4px;
+}
+
+#result {
+    font-size: 1.2em;
+    color: #005f73;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#restartBtn {
+    margin: 20px 0 0 0;
+    padding: 10px 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    background-color: #005f73;
+    color: white;
+    cursor: pointer;
+}
+
+#restartBtn:hover {
+    background-color: #0a9396;
+}

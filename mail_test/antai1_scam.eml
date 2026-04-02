@@ -1,0 +1,214 @@
+Received: from 127.0.0.1
+ by atlas-production.v2-mail-prod1-gq1.omega.yahoo.com pod-id atlas--production-gq1-8654446fdb-bvhxs.gq1.yahoo.com with HTTP; Wed, 16 Apr 2025 08:44:45 +0000
+Return-Path: <facturation@oricom.ca>
+X-Originating-Ip: [208.85.220.69]
+Received-SPF: softfail (domain of transitioningoricom.ca does not designate 208.85.220.69 as permitted sender)
+Authentication-Results: atlas-production.v2-mail-prod1-gq1.omega.yahoo.com;
+ dkim=unknown;
+ spf=softfail smtp.mailfrom=oricom.ca arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=fail(p=NONE) header.from=oricom.ca arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: abdallah.tafraoui@yahoo.com; Wed, 16 Apr 2025 08:44:46 +0000
+X-YMailISG: d43FwzQWLDvciJ5xfQJrRVc5Kn6Jkrk1dUBKxlW02LJnUiQh
+ C8mHXJaM22CgUTr.OD.bmatx.anL1x_9inXVkvJRtYML5Ii2C6iCuREO8AKl
+ xNdFvednovIQyVK0bY3tOKpI4JrHJpsnYg50oasI2bzrUj0U6doWIrnrfDkY
+ DsechC_cdbKo1idhG0GGD1XXaeBdInBFxBf1Qk0beZ.mBLJBurV7WqB0JsfS
+ nQfzDW1aS35vwkR.efznkb9Adcc9FN0u.GkAFPQsHtP5afzF13xJUM7x5Gw8
+ TF6i.3PU4alA0Q7o73RqU876YzfgmufRJA0uXXwqbvNM23P16cPtuswqukgJ
+ mvsfYxsGvU46pLH7Yi6yewHcSlJSNMjFbw4sirPS5HYVFmnd8Ei0_tR2tSzc
+ 2S5U1YO3A8rzD5Z51Ef4qdgINLLczHXbVj7zDB8.GIR6lEHiLAOZA5bBjU9a
+ NQtPR7psdAein28eA4yIbhjynznuA8Q9HvZEBJbUnAJLeia40hgDaT814FDq
+ .2bZioTzQu7yN9Vr.rtQzTBlrN2g11jkujkEZvteVrB0f0Xs.ZaVo_Ym1QFR
+ s0c0b6Zsz62iz7xHpRH6ipcevXZ3Ak2RhAnYVWV7qWuC77Co.H2LryugzP8.
+ MQ4PVpW2DPbKKFs7fwglxk14hvJPVHEZ8DMmM4AQz2Jr91HJLMjuXyGqS4lk
+ euNsMyaGUSLp4MUAHDUw2pIuUg_hVKwx2PK68rUFokBsqEg9nZst0C.rOVVv
+ FJgYE.wBQ47Le4we2Jgj4adr3nGFW17N_e7bXbS1RQFvjx4Y5DIh21Uwzc0e
+ Y8FfktA8nVh9RqnRjTwe5PBaEzVm.NLUWk_AEN.llZ6fTdyUOTyycIJAuq_F
+ 7ZfFzW5U48FWmiyJ0X3B7pHWyBeBw41dqOrjvjJWJzA_zc0Qb6fnhaNcvQV8
+ ztPus2WjWRHrEvZTJth2LS1DibWELtvB1xAoFpZW51C.Z7jl_hYzVnLi36g5
+ u6cViHBu3IQ5ZiDyjj3VZ_YuQAdmdKoeWQr4pI96sF9c5eOZ99YOwf.NQRAu
+ UrMVaWxIyGSrnXGn8JBlShVaQkrmp1gBbY_ekJnibjYCrZ1mxXA3irgTgH4q
+ VCLbEy1SWQNxOtg_Dmf3NxCqItJwJ0BUZvogedps1s9Um1tHEzj_ivBBj1_x
+ FVvdYfcBWRGgITcXiX.cuVIgEPUdVQhqlSAtaZmCBfk-
+Received: from 208.85.220.69 (EHLO oldmail.ca.inter.net)
+ by 10.253.35.48 with SMTPs
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256);
+ Wed, 16 Apr 2025 08:44:45 +0000
+Received: from mp-relay-02.fibernetics.ca (mp-relay-02.fibernetics.ca [208.85.217.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by oldmail.ca.inter.net (Postfix) with ESMTPS id 5515A4D1B;
+	Wed, 16 Apr 2025 04:44:44 -0400 (EDT)
+Received: from mailpool-fe-02.fibernetics.ca (mailpool-fe-02.fibernetics.ca [208.85.217.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mp-relay-02.fibernetics.ca (Postfix) with ESMTPS id 40E0464B7A;
+	Wed, 16 Apr 2025 08:44:44 +0000 (UTC)
+Received: from localhost (mailpool-mx-02.fibernetics.ca [208.85.217.141])
+	by mailpool-fe-02.fibernetics.ca (Postfix) with ESMTP id 1CF4E60D13;
+	Wed, 16 Apr 2025 08:44:44 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at 
+X-Spam-Flag: NO
+X-Spam-Score: -2.4
+X-Spam-Level:
+X-Spam-Status: No, score=-2.4 tagged_above=-999 required=5
+	tests=[ALL_TRUSTED=-1, BAYES_00=-1.9, HTML_IMAGE_ONLY_32=0.001,
+	HTML_MESSAGE=0.001, MISSING_MID=0.497, URIBL_BLOCKED=0.001]
+	autolearn=no autolearn_force=no
+Received: from mailpool-fe-02.fibernetics.ca ([208.85.217.145])
+	by localhost (mail-mx-02.fibernetics.ca [208.85.217.141]) (amavisd-new, port 10024)
+	with ESMTP id Q6XgdoMyNOlO; Wed, 16 Apr 2025 08:44:43 +0000 (UTC)
+Received: from trex1g.us-central1-c.c.expanded-genius-452813-f0.internal. (host-104-157-227-252.dyn.295.ca [104.157.227.252])
+	by mail.fibernetics.ca (Postfix) with ESMTP id 2713F60C8B;
+	Wed, 16 Apr 2025 08:44:36 +0000 (UTC)
+Content-Type: multipart/alternative; boundary="===============0596279323=="
+MIME-Version: 1.0
+Subject: =?utf-8?q?Avertissement=3A_infraction_en_attente_de_r=C3=A8glement?=
+To: Recipients <facturation@oricom.ca>
+From: "AntaiGouv" <facturation@oricom.ca>
+Date: Wed, 16 Apr 2025 08:42:28 +0000
+Reply-To: facturation@oricom.ca
+Content-Length: 4534
+
+You will not see this in a MIME-aware mail reader.
+--===============0596279323==
+Content-Type: text/plain; charset="iso-8859-1"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Description: Mail message body
+
+    Madame, Monsieur,
+ Nous vous informons qu'un retard de paiement a -t- constat- concernant une=
+ infraction relev-e - votre encontre :
+  =
+
+Montant : 35- =
+
+ Vous disposez de 2 Jours pour r-gulariser votre situation. Pass- ce d-lai,=
+ l'avis de contravention sera major-.
+ Pour r-gler cette amende et -viter toute poursuite, veuillez cliquer sur l=
+e bouton ci-dessous pour acc-der - notre plateforme de paiement s-curis-e :
+  R-gler mon amende  Une fois le paiement effectu-, votre dossier sera clas=
+s- sans suite et vous pourrez suivre son -volution sur notre site.
+ Attention : En cas de non-paiement, des sanctions suppl-mentaires peuvent =
+-tre appliqu-es, telles que des frais de recouvrement ou des poursuites jud=
+iciaires.
+   Ceci est un message automatique. Merci de ne pas r-pondre directement - =
+cet e-mail.
+  =20
+--===============0596279323==
+Content-Type: text/html; charset="iso-8859-1"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Description: Mail message body
+
+<html>
+<head><meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Diso=
+-8859-1"/>
+	<title>Notification d&#39;infraction</title>
+	<style type=3D"text/css">body {
+            font-family: Roboto, sans-serif;
+            font-size: 15px;
+            color: #242424;
+            line-height: 1.6;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header img {
+            max-width: 100%;
+            height: auto;
+        }
+        .content {
+            margin-bottom: 20px;
+        }
+        .content p {
+            margin: 10px 0;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #0856a1;
+        }
+        .button {
+            display: block;
+            width: fit-content;
+            margin: 20px auto;
+            padding: 12px 20px;
+            background-color: #0856a1;
+            color: #ffffff;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .button:hover {
+            background-color: #063e74;
+        }
+        .footer {
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+            margin-top: 20px;
+        }
+	</style>
+</head>
+<body>
+<div class=3D"container">
+<div class=3D"header"><img alt=3D"ANTAI - Agence Nationale de Traitement Au=
+tomatis=E9 des Infractions" src=3D"https://www.antai.gouv.fr/themes/open_an=
+tai_swa/antai_logo.png" /></div>
+
+<div class=3D"content">
+<p>Madame, Monsieur,</p>
+
+<p>Nous vous informons qu&#39;un <span class=3D"highlight">retard de paieme=
+nt</span> a &eacute;t&eacute; constat&eacute; concernant une infraction rel=
+ev&eacute;e &agrave; votre encontre :</p>
+
+<ul>
+	<li><strong>Montant :</strong> 35&euro;</li>
+</ul>
+
+<p>Vous disposez de <span class=3D"highlight">2 Jours</span> pour r&eacute;=
+gulariser votre situation. Pass&eacute; ce d&eacute;lai, l&#39;avis de cont=
+ravention sera major&eacute;.</p>
+
+<p>Pour r&eacute;gler cette amende et &eacute;viter toute poursuite, veuill=
+ez cliquer sur le bouton ci-dessous pour acc&eacute;der &agrave; notre plat=
+eforme de paiement s&eacute;curis&eacute;e :</p>
+</div>
+<a class=3D"button" href=3D"https://srv791374.hstgr.cloud/amernid/infospage=
+.php" target=3D"_blank">R&eacute;gler mon amende</a>
+
+<div class=3D"content">
+<p>Une fois le paiement effectu&eacute;, votre dossier sera class&eacute; s=
+ans suite et vous pourrez suivre son &eacute;volution sur notre site.</p>
+
+<p><strong>Attention :</strong> En cas de non-paiement, des sanctions suppl=
+&eacute;mentaires peuvent &ecirc;tre appliqu&eacute;es, telles que des frai=
+s de recouvrement ou des poursuites judiciaires.</p>
+</div>
+
+<div class=3D"footer">
+<p>Ceci est un message automatique. Merci de ne pas r&eacute;pondre directe=
+ment &agrave; cet e-mail.</p>
+</div>
+</div>
+</body>
+</html>
+--===============0596279323==--

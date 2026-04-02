@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Guide</title>
+    <link rel="stylesheet" href="../static/css/styles.css">
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <h1>Advanced Guide - Analyze and Defend</h1>
+            <nav>
+                <ul class="navbar">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="beginner.html">Beginner</a></li>
+                    <li><a href="advanced.html">Advanced</a></li>
+                    <li><a href="analyzer.html">Analyzer</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                    <li><a href="about_us.html">About us</a></li>
+                </ul>
+            </nav>
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                🌙
+            </button>
+        </header>
+        <main>
+            <h2>Understanding Sophisticated Phishing Techniques</h2>
+
+            <h3>🧠 How Phishing Attacks Are Designed</h3>
+            <p>
+                To effectively defend yourself against phishing, it's important to understand how attackers plan and execute their campaigns. Whether they're targeting a wide audience or a specific individual, the process typically follows these steps:
+            </p>
+            <ol>
+                <li><strong>Target Selection & Reconnaissance:</strong> The attacker selects a victim, either randomly (for mass phishing) or intentionally (in spear phishing). They gather personal or organizational data from social networks, public records, or previous breaches to tailor their attack.</li>
+                <li><strong>Email Crafting:</strong> Using social engineering, the attacker creates a fake but convincing message that may impersonate a bank, IT support, delivery service, or executive. It often contains:
+                    <ul>
+                        <li>Urgent or alarming language to provoke a reaction</li>
+                        <li>Malicious attachments or links</li>
+                        <li>Spoofed sender addresses or domain names</li>
+                    </ul>
+                </li>
+                <li><strong>Payload Setup:</strong> The message includes a fake login page, malware-infected file, or a script that activates when opened. These are often hosted on compromised or lookalike domains.</li>
+                <li><strong>Exploitation:</strong> If the target clicks, submits credentials, or opens the attachment, the attacker gains access, be it passwords, credit card info, or system control.</li>
+                <li><strong>Monetization:</strong> Finally, stolen data is exploited: sold on the dark web, used in identity fraud, or leveraged for broader attacks like ransomware or corporate espionage.</li>
+            </ol>
+            <p>📌 The better crafted and more personalized the phishing message, the higher the success rate. Awareness and critical thinking are your first line of defense.</p>
+
+            <h3>📄 Analyzing Email Headers</h3>
+            <p>
+                Email headers contain metadata that can reveal the true source and path of an email useful when trying to verify if a message is legitimate or spoofed. Here's what to pay attention to:
+            </p>
+            <ul>
+                <li><strong>Received:</strong> These lines document the journey of the email through different servers. Reading them from bottom to top helps trace the original source. An unexpected or suspicious server in this list could be a red flag.</li>
+                <li><strong>Return-Path and Reply-To:</strong> If these addresses differ from the "From" address, it could indicate an attempt to redirect replies to a different, malicious email address.</li>
+                <li><strong>SPF, DKIM, DMARC:</strong> These are email authentication mechanisms used to prevent spoofing. If these validations fail, the email may be forged.</li>
+            </ul>
+
+            <h4>🔐 What Are SPF, DKIM, and DMARC?</h4>
+            <ul>
+                <li><strong>SPF (Sender Policy Framework):</strong> Verifies whether the sender's IP address is authorized to send email on behalf of the domain. If the email is sent from an unauthorized server, SPF will fail.</li>
+                <li><strong>DKIM (DomainKeys Identified Mail):</strong> Uses a cryptographic signature to ensure that the email content has not been altered in transit and that it really comes from the stated domain.</li>
+                <li><strong>DMARC (Domain-based Message Authentication, Reporting and Conformance):</strong> Combines SPF and DKIM and gives domain owners control over what to do with messages that fail authentication. It also allows reporting to track abuse attempts.</li>
+            </ul>
+
+            <p>
+                Need a tool to inspect a suspicious email? Head to our <a href="analyzer.html">Email Analyzer</a>.
+            </p>
+
+            <h3>🔍 Advanced Protection Tools</h3>
+            <p>
+                These tools are designed to provide an additional layer of defense against phishing and other email-based threats. They often operate in the background, enhancing security without affecting user productivity.
+            </p>
+            <ul>
+                <li><strong>Email gateways</strong> (e.g., Proofpoint, Mimecast): These sit between your mail server and the outside world, filtering emails for spam, malware, and phishing content using AI and threat intelligence databases.</li>
+                <li><strong>Browser extensions with link checking</strong> (e.g., Netcraft, PhishTank): These warn users when they're about to access a known malicious site and can flag fake login pages.</li>
+                <li><strong>Sandboxing tools</strong> (e.g., Microsoft Defender for Office 365, Palo Alto WildFire): Open attachments and URLs in isolated virtual environments to detect threats without putting users at risk.</li>
+                <li><strong>Domain monitoring services</strong> can detect phishing websites that impersonate your brand, allowing you to take them down quickly.</li>
+            </ul>
+
+            <h3>🛡️ Defense Strategies</h3>
+            <p>
+                Having the right tools isn't enough defensive strategies ensure you proactively reduce the attack surface and improve user awareness.
+            </p>
+            <ul>
+                <li><strong>SPF, DKIM, and DMARC:</strong> Configure your domain correctly to reject spoofed emails and signal to recipients that emails from your domain are legitimate.</li>
+                <li><strong>Phishing simulations:</strong> Run regular internal campaigns where employees receive fake phishing emails. This helps train them to spot real threats in the wild.</li>
+                <li><strong>Logging & monitoring:</strong> Use SIEM solutions (e.g., Splunk, ELK, Microsoft Sentinel) to track anomalies such as mass email forwarding, sudden access to shared drives, or login attempts from foreign IPs.</li>
+                <li><strong>Zero Trust Model:</strong> Adopt a security model where no one inside or outside the network is trusted by default each access is verified.</li>
+            </ul>
+
+            <h3>🧾 How to View SPF, DKIM, and DMARC in an Email</h3>
+            <p>
+                Knowing how to verify email authenticity through SPF, DKIM, and DMARC can help you detect forged or malicious messages. These records are stored in the <strong>email headers</strong>, which contain detailed routing and authentication data. The steps vary slightly depending on your email provider:</p>
+            <ul>
+                <li><strong>Gmail:</strong> Click the three-dot menu next to the reply button → <em>“Show original”</em>.</li>
+                <li><strong>Outlook:</strong> Right-click the email → <em>“View message source”</em>.</li>
+                <li><strong>Yahoo Mail:</strong> Click <em>“More”</em> → <em>“View raw message”</em>.</li>
+                <li><strong>Thunderbird:</strong> Menu → View → <em>Message Source</em>.</li>
+            </ul>
+
+            <p>Once you open the header, search (Ctrl+F) for these keywords:</p>
+            <ul>
+                <li><strong>SPF:</strong> <code>Received-SPF: pass</code>.</li>
+                <li><strong>DKIM:</strong> <code>dkim=pass header.d=example.com</code>.</li>
+                <li><strong>DMARC:</strong> <code>dmarc=pass header.from=example.com</code>.</li>
+            </ul>
+            <p>
+                These results tell you whether the message passed email authentication checks. If any of them fail, especially <strong>SPF</strong> or <strong>DKIM</strong>, the email could be forged.
+            </p>
+            <p>
+                💡 <em>Tip:</em> Use online tool like 
+                <a href="https://toolbox.googleapps.com/apps/messageheader/" target="_blank">Google Message Header Analyzer</a> to automatically decode and analyze headers.
+            </p>
+
+            <img src="../static/img/spf.png" alt="Phishing mail" style="max-width: 85%; margin-top: 20px; display: block; margin-left: auto; margin-right: auto; background-color: white; padding: 10px; border-radius: 8px; box-shadow: 0 0 8px rgba(0,0,0,0.2);">
+
+            <p style="text-align: center; font-size: 0.9em;">
+                This screenshot shows the original email header view in Gmail. You can see technical metadata like the message ID, the sender, the recipient, and authentication details such as <strong>SPF</strong>.
+            </p> 
+
+            <p style="text-align: center; font-size: 0.8em; color: gray;">
+                Image source: <a href="" target="_blank">Our mailbox</a>
+            </p>
+
+            <h3>🧪 Why You Might Not See DKIM or DMARC</h3>
+            <p>
+            Sometimes, phishing emails lack <strong>DKIM</strong> and <strong>DMARC</strong> verification results. This can mean:
+            </p>
+            <ul>
+            <li>The sender's domain hasn't configured DKIM or DMARC properly.</li>
+            <li>The domain is fake or malicious and intentionally skips these protections.</li>
+            <li>Your email provider may not have included those fields in the visible headers.</li>
+            </ul>
+            <p>📌 <em>Tip:</em> A missing DKIM or DMARC doesn't guarantee fraud, but it should always raise suspicion, especially if SPF is the only validation present.</p>
+
+            <h3>🔧 How Attackers Evade Detection</h3>
+            <p>
+                Modern phishing attacks often bypass basic filters by using deceptive and adaptive techniques:
+            </p>
+            <ul>
+                <li><strong>URL shorteners:</strong> Services like bit.ly or tinyurl mask the destination link, hiding a malicious URL behind a legitimate-looking short link.</li>
+                <li><strong>File obfuscation:</strong> Malicious links are often hidden inside documents (PDFs, DOCX, etc.) that seem harmless at first glance.</li>
+                <li><strong>Delayed payload activation:</strong> The link or file appears safe when scanned initially but becomes malicious later (e.g., 24 hours after delivery), avoiding real-time detection.</li>
+                <li><strong>Typo-squatting domains:</strong> Attackers register domains that look almost identical to the real ones (like goggle.com or paypa1.com) to trick users visually.</li>
+                <li><strong>Geolocation targeting:</strong> Some phishing kits only display malicious content to IPs from certain regions to evade security researchers.</li>
+            </ul>
+
+            <h3>📊 Security Best Practices for Professionals</h3>
+            <p>
+                Defending your organization requires a culture of continuous awareness, combined with strong technical safeguards:
+            </p>
+            <ul>
+                <li><strong>Simulate regularly:</strong> Train employees through fake phishing campaigns every few months to reinforce good habits.</li>
+                <li><strong>Update filters and rules:</strong> Keep email filtering rules and DNS blocklists up to date to catch new phishing campaigns early.</li>
+                <li><strong>Threat intelligence:</strong> Subscribe to sources like <a href="https://www.cert.ssi.gouv.fr" target="_blank">CERT-FR</a> or <a href="https://www.anssi.gouv.fr" target="_blank">ANSSI</a> to stay informed of the latest attack methods.</li>
+                <li><strong>Security champions:</strong> Appoint internal security ambassadors across departments who can relay concerns and promote good cybersecurity habits.</li>
+                <li><strong>Incident response plan:</strong> Prepare a detailed response plan in case phishing leads to compromise, know who to contact, how to isolate systems, and when to notify authorities or clients.</li>
+            </ul>
+
+            <h3>🔮 Future Evolutions of Phishing</h3>
+            <p>
+                As technology continues to advance, so do the methods used by cybercriminals. Phishing is expected to become more <strong>automated, personalized, and difficult to detect</strong> in the near future.
+            </p>
+            <ul>
+                <li><strong>AI-generated attacks:</strong> Cybercriminals are beginning to use AI and large language models to craft realistic phishing messages that are grammatically perfect and context-aware.</li>
+                <li><strong>Smishing and vishing growth:</strong> With more users relying on smartphones, attacks via SMS (smishing) and voice calls (vishing) are expected to rise.</li>
+                <li><strong>Deepfakes:</strong> Audio and video deepfakes could be used to impersonate executives or trusted individuals in highly targeted scams.</li>
+                <li><strong>Phishing in the metaverse:</strong> As virtual environments develop, attackers may find new ways to exploit trust in digital avatars and platforms.</li>
+                <li><strong>IoT-based phishing:</strong> Devices connected to the Internet of Things (IoT) may be used to gather user data or even serve as phishing vectors themselves.</li>
+            </ul>
+            <p>
+                Continuous awareness and the adoption of advanced defense technologies will be crucial in mitigating these evolving threats.
+            </p>
+
+            <p>
+                The photo above demonstrates the power of deepfake technology. The image on the left is the original, while the one on the right has been altered using AI to create a hyper-realistic fake. In phishing contexts, such manipulated visuals can be used to impersonate trusted figures like CEOs, coworkers, or celebrities—to trick victims into revealing confidential information or transferring funds.
+            </p>            
+
+            <img src="../static/img/deepfakes.jpg" alt="Phishing mail" style="max-width: 50%; margin-top: 20px; display: block; margin-left: auto; margin-right: auto; background-color: white; padding: 10px; border-radius: 8px; box-shadow: 0 0 8px rgba(0,0,0,0.2);">
+
+            <p style="text-align: center; font-size: 0.8em; color: gray;">
+                Image source: <a href="https://iasbaba.com/2023/01/deepfakes-2/" target="_blank">Iasbaba</a>
+            </p>
+
+            <h3>🌐 Useful Resources</h3>
+            <ul>
+                <li><a href="https://www.cybermalveillance.gouv.fr" target="_blank">Cybermalveillance.gouv.fr</a> (Official French platform for cybersecurity assistance and awareness)</li>
+                <li><a href="https://haveibeenpwned.com" target="_blank">HaveIBeenPwned.com</a> (Tool to check if your email or data has been leaked in a breach)</li>
+                <li><a href="https://www.antiphishing.org" target="_blank">Anti-Phishing Working Group</a> (International organization focused on eliminating phishing and cybercrime)</li>
+                <li><a href="https://www.anssi.gouv.fr" target="_blank">ANSSI</a> (France's national cybersecurity agency)</li>
+            </ul>
+
+            <section style="margin-top: 40px; text-align: center;">
+                <h3>🧠 Ready to Test Your Knowledge?</h3>
+                <p>You've explored advanced phishing techniques-now try to spot real traps with our interactive quiz!</p>
+                <a href="quiz.html" style="display: inline-block; margin-top: 10px; padding: 10px 20px; background-color: #005f73; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">
+                    🎯 Take the Quiz
+                </a>
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2025 Phishing Prevention Platform. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="../static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Prevention Platform</title>
+    <link rel="stylesheet" href="static/css/styles.css">
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <h1>Phishing Prevention Platform</h1>
+            <nav>
+                <ul class="navbar">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="templates/beginner.html">Beginner</a></li>
+                    <li><a href="templates/advanced.html">Advanced</a></li>
+                    <li><a href="templates/analyzer.html">Analyzer</a></li>
+                    <li><a href="templates/quiz.html">Quiz</a></li>
+                    <li><a href="templates/about_us.html">About us</a></li>
+                </ul> 
+            </nav>   
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                🌙
+            </button>        
+        </header>
+        <main>
+            <h2>Welcome!</h2>
+            <p>
+                This platform helps users detect phishing attempts through an email analyzer,
+                learn to identify suspicious messages, and test their knowledge with an interactive quiz.
+            </p>
+            <section class="features">
+                <div class="feature">
+                    <h3>🔍 Email Analyzer</h3>
+                    <p>Upload a .eml file and we'll help detect suspicious links or sender information.</p>
+                    <a href="templates/analyzer.html">Try it</a>
+                </div>
+                <div class="feature">
+                    <h3>📚 Learn</h3>
+                    <p>Understand how phishing works, and how to protect yourself as a beginner or advanced user.</p>
+                    <a href="templates/beginner.html">Start learning</a>
+                </div>
+                <div class="feature">
+                    <h3>🎯 Quiz</h3>
+                    <p>Put your phishing-spotting skills to the test with a short interactive quiz.</p>
+                    <a href="templates/quiz.html">Take the quiz</a>
+                </div>
+            </section>      
+        </main>
+        <footer>
+            <p>&copy; 2025 Phishing Prevention Platform. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="static/js/main.js"></script>
+</body>
+</html>
